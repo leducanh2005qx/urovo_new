@@ -1,4 +1,5 @@
 using Microsoft.Extensions.FileProviders;
+using Microsoft.OpenApi;
 using Npgsql;
 using Urovo.Api;
 
@@ -23,8 +24,26 @@ if (string.IsNullOrWhiteSpace(builder.Configuration["urls"]))
     builder.WebHost.UseUrls("http://127.0.0.1:5080");
 builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(connection));
 builder.Services.AddSingleton<Catalog>();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document, _, _) =>
+{
+    document.Info.Title = "Danh mục và quản trị UROVO";
+    document.Components ??= new OpenApiComponents();
+    document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+    document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http, Scheme = "bearer",
+        Description = "Dùng accessToken nhận từ POST /api/admin/login."
+    };
+    foreach (var (path, item) in document.Paths)
+    {
+        if (!path.StartsWith("/api/admin/") || path == "/api/admin/login" || item.Operations == null) continue;
+        foreach (var operation in item.Operations.Values)
+            operation.Security = [new OpenApiSecurityRequirement { [new OpenApiSecuritySchemeReference("Bearer", document)] = [] }];
+    }
+    return Task.CompletedTask;
+}));
 builder.Services.AddProblemDetails();
+builder.AddManagement(publicDir);
 
 var app = builder.Build();
 app.UseExceptionHandler(handler => handler.Run(context =>
@@ -40,8 +59,13 @@ app.UseStatusCodePages(context =>
     return Results.Problem(statusCode: code, title: code switch
     {
         400 => "Tham số không hợp lệ.",
+        401 => "Cần đăng nhập hoặc phiên đăng nhập đã hết hạn.",
+        403 => "Tài khoản không có quyền thực hiện thao tác này.",
         404 => "Không tìm thấy tài nguyên.",
         405 => "Phương thức không được hỗ trợ.",
+        413 => "Nội dung quá lớn.",
+        415 => "Định dạng không được hỗ trợ.",
+        429 => "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
         _ => "Không xử lý được yêu cầu."
     }).ExecuteAsync(context.HttpContext);
 });
@@ -49,7 +73,7 @@ app.UseStatusCodePages(context =>
 // Chỉ phục vụ thư mục ảnh và ba tệp ghép lớp tiếng Việt.
 using var files = new PhysicalFileProvider(publicDir);
 app.UseWhen(ctx => ctx.Request.Path.StartsWithSegments("/uploads/urovo") ||
-    ctx.Request.Path.Value is "/urovo-vi.js" or "/urovo-vi.css" or "/urovo-vi.json",
+    ctx.Request.Path.Value is "/urovo-vi.js" or "/urovo-vi.css",
     branch => branch.UseStaticFiles(new StaticFileOptions
     {
         FileProvider = files,
@@ -61,12 +85,29 @@ app.UseWhen(ctx => ctx.Request.Path.StartsWithSegments("/uploads/urovo") ||
         }
     }));
 
+var adminRoot = Path.GetFullPath("../frontend/dist", root);
+if (!File.Exists(Path.Combine(adminRoot, "index.html")))
+    adminRoot = Path.Combine(AppContext.BaseDirectory, "AdminUI");
+if (File.Exists(Path.Combine(adminRoot, "index.html")))
+{
+    var adminFiles = new PhysicalFileProvider(adminRoot);
+    app.Lifetime.ApplicationStopped.Register(adminFiles.Dispose);
+    app.UseStaticFiles(new StaticFileOptions { RequestPath = "/admin", FileProvider = adminFiles });
+    app.MapGet("/admin", (HttpResponse response) =>
+    {
+        response.Headers.CacheControl = "no-cache";
+        return Results.File(Path.Combine(adminRoot, "index.html"), "text/html; charset=utf-8");
+    }).ExcludeFromDescription();
+}
+
+await app.UseManagement();
 app.MapOpenApi();
 app.MapGet("/", () => new
 {
     name = "Danh mục UROVO Việt Nam",
     health = "/api/health", categories = "/api/categories", products = "/api/products",
-    filters = "/api/filters", openApi = "/openapi/v1.json", translations = "/urovo-vi.json"
+    filters = "/api/filters", openApi = "/openapi/v1.json", translations = "/urovo-vi.json",
+    login = "/api/admin/login", requests = "/api/requests"
 }).ExcludeFromDescription();
 
 var api = app.MapGroup("/api");

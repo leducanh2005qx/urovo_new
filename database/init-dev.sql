@@ -16,4 +16,5 @@ GRANT USAGE ON SCHEMA public TO urovo_reader;
 GRANT SELECT ON categories, products, product_categories, spec_definitions,
     product_spec_values, product_assets, accessories, product_accessories TO urovo_reader;
 ALTER ROLE urovo_reader SET default_transaction_read_only = on;
+\i /catalog/dev-admin.sql
 

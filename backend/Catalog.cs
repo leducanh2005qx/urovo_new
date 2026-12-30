@@ -14,7 +14,7 @@ public sealed partial class Catalog(NpgsqlDataSource source)
                 count(*) FILTER (WHERE EXISTS (
                     SELECT FROM product_assets WHERE product_id = p.id
                     AND asset_type = 'Ảnh đại diện' AND storage_url LIKE '/uploads/urovo/%'))::int
-            FROM products p
+            FROM visible_products p
             """);
         await using var reader = await cmd.ExecuteReaderAsync(ct);
         await reader.ReadAsync(ct);
@@ -27,10 +27,11 @@ public sealed partial class Catalog(NpgsqlDataSource source)
     public async Task<List<Category>> Categories(CancellationToken ct)
     {
         await using var cmd = source.CreateCommand("""
-            SELECT c.slug, c.name, parent.slug, count(pc.product_id)::int
+            SELECT c.slug, c.name, parent.slug, count(p.id)::int
             FROM categories c
             LEFT JOIN categories parent ON parent.id = c.parent_id
             LEFT JOIN product_categories pc ON pc.category_id = c.id
+            LEFT JOIN visible_products p ON p.id = pc.product_id
             GROUP BY c.id, parent.slug
             ORDER BY lower(unaccent(c.name)), c.slug
             """);
@@ -46,6 +47,7 @@ public sealed partial class Catalog(NpgsqlDataSource source)
         await using var cmd = source.CreateCommand("""
             SELECT d.code, d.display_name, d.unit, v.raw_value, count(*)::int
             FROM spec_definitions d JOIN product_spec_values v ON v.spec_id = d.id
+            JOIN visible_products p ON p.id = v.product_id
             WHERE d.filterable AND ($1 = '' OR EXISTS (
                 SELECT FROM product_categories pc JOIN categories c ON c.id = pc.category_id
                 WHERE pc.product_id = v.product_id AND c.slug = $1))
@@ -68,7 +70,7 @@ public sealed partial class Catalog(NpgsqlDataSource source)
     private const string CardSql = """
         SELECT p.slug, p.model, p.device_type, p.label, p.short_description, category.slug AS primary_category,
                cover.storage_url, cover.title
-        FROM products p
+        FROM visible_products p
         JOIN product_categories primary_link ON primary_link.product_id = p.id AND primary_link.is_primary
         JOIN categories category ON category.id = primary_link.category_id
         LEFT JOIN product_assets cover ON cover.product_id = p.id AND cover.asset_type = 'Ảnh đại diện'
@@ -85,7 +87,7 @@ public sealed partial class Catalog(NpgsqlDataSource source)
             WITH matches AS (
                 SELECT p.slug, CASE WHEN lower(p.model) = lower($1) OR p.slug = lower($1) THEN 0
                                    WHEN starts_with(lower(p.model), lower($1)) THEN 1 ELSE 2 END AS rank
-                FROM products p
+                FROM visible_products p
                 WHERE ($1 = '' OR strpos(lower(unaccent(concat_ws(' ', p.model, p.slug, p.device_type,
                     p.short_description))), lower(unaccent($1))) > 0
                     OR EXISTS (SELECT FROM product_categories pc JOIN categories c ON c.id = pc.category_id

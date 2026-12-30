@@ -9,6 +9,7 @@ services:
     secrets:
       - pg-owner
       - pg-reader
+      - pg-writer
     ports:
       - "127.0.0.1:55432:5432"
     volumes:
@@ -25,6 +26,8 @@ secrets:
     file: ./.local/pg-owner
   pg-reader:
     file: ./.local/pg-reader
+  pg-writer:
+    file: ./.local/pg-writer
 volumes:
   pgdata:
 

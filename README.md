@@ -1,21 +1,37 @@
 # Danh mục UROVO Việt Nam
 
-API ASP.NET Core 10 đọc dữ liệu từ PostgreSQL 17 qua Npgsql. Ảnh và lớp chữ tiếng Việt được phục vụ cùng địa chỉ với API. Thư viện `anh-urovo.html` vẫn mở độc lập.
+Mở [trang quản trị UROVO](http://127.0.0.1:5080/admin) để quản lý sản phẩm, ảnh tiếng Việt, tài khoản và yêu cầu của khách hàng. Giao diện dùng React và TypeScript, kết nối với ASP.NET Core 10 và PostgreSQL 17. Thư viện `anh-urovo.html` vẫn mở độc lập.
 
 ## Chạy trên máy phát triển
 
-Cần Docker Desktop đang chạy, .NET SDK 10 và Python 3.10 trở lên. Từ thư mục gốc dự án, chạy lệnh sau trong PowerShell.
+Cần Docker Desktop đang chạy, .NET SDK 10, Python 3.10 trở lên và Node.js 22.12 trở lên có npm để tạo bản giao diện. Từ thư mục gốc dự án, chạy lệnh sau trong PowerShell.
 
 ```powershell
 python -X utf8 tools/start_backend.py
 ```
 
-Lần đầu, lệnh tạo hai mật khẩu ngẫu nhiên trong `.local/`, khởi động PostgreSQL và nạp dữ liệu. Các lần sau dùng lại ổ dữ liệu Docker. Giữ các tệp mật khẩu cùng môi trường này và tránh đưa chúng lên Git. PostgreSQL chỉ lắng nghe trên `127.0.0.1:55432`. API dùng tài khoản `urovo_reader` có quyền đọc.
+Lần đầu, lệnh tạo mật khẩu ngẫu nhiên trong `.local/`, khởi động PostgreSQL, nạp dữ liệu, cài các gói npm và đóng gói trang quản trị. Các lần sau dùng lại ổ dữ liệu Docker và đóng gói lại khi mã giao diện thay đổi. PostgreSQL lắng nghe tại `127.0.0.1:55432`. API đọc danh mục qua `urovo_reader` và ghi dữ liệu qua `urovo_writer`. Đăng nhập bằng tên `admin` và mật khẩu ban đầu trong `.local/admin-password`. Giữ tệp này riêng trên máy. Chọn **Đổi mật khẩu** ở cuối thanh điều hướng sau khi đăng nhập.
+
+## Sử dụng trang quản trị
+
+- **Tổng quan** hiển thị số sản phẩm, danh mục, ảnh và yêu cầu mới theo quyền. Chọn một thanh trong biểu đồ để lọc sản phẩm của danh mục tương ứng.
+- **Sản phẩm** cho phép tạo, sửa, ẩn và khôi phục. Sau khi tạo, dùng hai thẻ **Ảnh sản phẩm** và **Phụ kiện** để bổ sung liên kết.
+- **Thư viện ảnh** hỗ trợ tải ảnh mới, thêm vùng chữ tiếng Việt và xem trước. Khi lưu, bản dịch áp dụng cho mọi sản phẩm dùng chung tệp.
+- **Tư vấn & báo giá** dành cho nhân viên kinh doanh và quản trị viên. **Tài khoản** chỉ hiện cho quản trị viên. Xem [quyền và API quản trị](backend/ADMIN.md).
+
+Khi phát triển, chạy `npm.cmd --prefix frontend run dev` cùng backend và truy cập `http://127.0.0.1:5173/admin/`. Vite chuyển tiếp API, ảnh và dữ liệu tiếng Việt sang cổng 5080. Để kiểm tra kiểu và đóng gói thủ công, dùng `npm.cmd --prefix frontend run build`.
 
 Mở [trạng thái](http://127.0.0.1:5080/api/health), [danh sách sản phẩm](http://127.0.0.1:5080/api/products), [chi tiết DT630](http://127.0.0.1:5080/api/products/dt630) hoặc [tài liệu OpenAPI](http://127.0.0.1:5080/openapi/v1.json). Khi API đã chạy ở cổng 5080, dùng trực tiếp các địa chỉ trên. Chạy kiểm thử trong cửa sổ khác.
 
 ```powershell
 python -X utf8 tools/test_backend.py
+```
+
+Bộ thử trên đối chiếu danh mục ban đầu với Excel và dữ liệu bổ sung. Sau khi biên tập danh mục, nội dung được sửa có thể khác bản nguồn. Để kiểm tra các thao tác quản trị, dùng các lệnh sau. Bộ thử tự tạo DB và thư mục ảnh tạm rồi thu hồi chúng sau khi chạy.
+
+```powershell
+dotnet build backend/Urovo.Api.csproj -c Release
+python -X utf8 tools/test_admin.py
 ```
 
 Để chỉ khởi động và kiểm tra DB, dùng `python -X utf8 tools/start_backend.py --db-only`. Để dừng một lần chạy trong cửa sổ lệnh, nhấn Ctrl+C rồi dùng `docker compose stop db` khi muốn dừng cả PostgreSQL. Dữ liệu vẫn nằm trên ổ Docker.
@@ -31,6 +47,8 @@ python -X utf8 tools/test_backend.py
 | `/api/products?spec=wifi&value=Wi-Fi%207` | Lọc theo một cặp mã và giá trị chính xác lấy từ `/api/filters`. Có thể kết hợp từ khóa và danh mục. |
 | `/api/products/{slug}` | Chi tiết một sản phẩm gồm `cover`, `categories`, `specifications`, `images` và `accessories`. |
 
+Khách có thể gửi `POST /api/requests`. Chỉ nhân viên có quyền mới xem và xử lý được yêu cầu. [Hướng dẫn quản trị](backend/ADMIN.md) có ví dụ đăng nhập, cập nhật sản phẩm và nhận báo giá.
+
 Danh sách trả về `items`, `page`, `pageSize`, `total` và `totalPages`. Dùng `slug` để mở chi tiết trong website. Đối với thông số có nhiều phiên bản, hiển thị `value` kèm `unit` nếu có. `numericValue` chỉ có số khi giá trị đơn nghĩa.
 
 Ảnh trong `cover.url`, `images[].url` và `accessories[].imageUrl` dùng đường dẫn nội bộ `/uploads/urovo/...`. Ảnh phụ kiện chưa có quan hệ được xác nhận nằm trong `images` với loại `Phụ kiện`. Các quan hệ `included`, `optional` và `unknown` tương ứng với kèm máy, tùy chọn và chưa xác định. [Cách ghép lớp chữ tiếng Việt](database/README.md#dùng-ảnh-tiếng-việt) dùng chính các đường dẫn này.
@@ -39,7 +57,7 @@ Danh sách trả về `items`, `page`, `pageSize`, `total` và `totalPages`. Dù
 
 Excel ban đầu có 228 ô thông số cho 12 mẫu. [Dữ liệu bổ sung](database/additional_specs.json) ghi 436 giá trị cho 29 mẫu còn lại, kèm URL nguồn của từng mẫu. Bộ nhập ưu tiên ô Excel có dữ liệu. Tên cột có thể kèm đơn vị, ví dụ `RAM (GB)`. Để thêm loại thông số, khai báo mã, tên, nhóm và cờ lọc trong bảng `ThuocTinh` hoặc `fields` của tệp bổ sung.
 
-Sau khi chỉnh dữ liệu, tạo lại SQL rồi cập nhật DB đang dùng. Thao tác này cập nhật các bản ghi trùng khóa, giữ lại bản ghi khác. Xem [hướng dẫn dữ liệu và ảnh](database/README.md) khi có ảnh mới.
+Sau khi chỉnh dữ liệu, tạo lại SQL rồi cập nhật DB đang dùng. Thao tác `--reload` ghi lại các bản ghi trùng khóa từ bản nguồn và có thể thay thế nội dung đã sửa qua API. Hãy sao lưu dữ liệu trước khi nhập lại trên DB có chỉnh sửa. Khởi động thông thường không cần `--reload`. Xem [hướng dẫn dữ liệu và ảnh](database/README.md) khi có ảnh mới.
 
 ```powershell
 python -X utf8 tools/xlsx_to_postgres_seed.py --xlsx 'Dữ liệu nền Mobile Computers - hoàn thiện.xlsx' --supplement database/additional_specs.json --output database/seed.sql
@@ -48,14 +66,16 @@ python -X utf8 tools/start_backend.py --db-only --reload
 
 ## Cấu hình khi đưa lên máy chủ
 
-Tạo bản phát hành bằng `dotnet publish backend/Urovo.Api.csproj -c Release`. Đưa thư mục `backend/bin/Release/net10.0/publish/` và thư mục `public/` lên máy chủ. Chạy `dotnet Urovo.Api.dll` từ thư mục phát hành trên máy có ASP.NET Core Runtime 10.
+Chạy lần lượt `npm ci --prefix frontend`, `npm --prefix frontend run build` và `dotnet publish backend/Urovo.Api.csproj -c Release`. Bản phát hành kèm giao diện trong `AdminUI/`. Đưa thư mục `backend/bin/Release/net10.0/publish/` và thư mục `public/` lên máy chủ. Chạy `dotnet Urovo.Api.dll` từ thư mục phát hành trên máy có ASP.NET Core Runtime 10.
 
 Nạp SQL theo [thứ tự khởi tạo](database/README.md#create-and-load-locally) trên PostgreSQL có hỗ trợ `unaccent`. Cấu hình biến môi trường bằng công cụ quản lý bí mật của máy chủ.
 
 | Biến | Nội dung |
 | --- | --- |
 | `ConnectionStrings__Catalog` | Chuỗi kết nối Npgsql của tài khoản chỉ đọc các bảng danh mục. |
-| `Urovo__PublicRoot` | Đường dẫn tuyệt đối đến thư mục `public` chứa ảnh và ba tệp `urovo-vi.*`. |
+| `ConnectionStrings__Management` | Chuỗi kết nối của tài khoản ghi với quyền theo `database/admin-grants.sql`. |
+| `Urovo__AdminPassword` | Mật khẩu quản trị ban đầu, chỉ cần khi bảng tài khoản đang trống. Bỏ biến này sau khi khởi tạo. |
+| `Urovo__PublicRoot` | Đường dẫn tuyệt đối đến thư mục `public`. Dùng ổ lưu trữ lâu dài, cho phép ứng dụng ghi vào `uploads/urovo/managed`. |
 | `ASPNETCORE_URLS` | Địa chỉ lắng nghe của ứng dụng, mặc định `http://127.0.0.1:5080`. |
 
-Khi gắn tên miền, chuyển tiếp `/api/`, `/uploads/urovo/` và `/urovo-vi.*` từ máy chủ web tới API cùng tên miền. API hiện chỉ phục vụ danh mục công khai. Các thao tác quản trị, đăng nhập và đơn hàng nằm ngoài phạm vi bản này.
+Khi gắn tên miền, dùng HTTPS và chuyển tiếp `/api/`, `/uploads/urovo/` và `/urovo-vi.*` tới API cùng tên miền. Đường dẫn `/urovo-vi.json` được ghép từ tệp gốc và bản sửa trong DB nên cần chuyển tiếp đến ứng dụng. Nếu dùng proxy, cấu hình địa chỉ proxy tin cậy để giới hạn tần suất theo IP khách.

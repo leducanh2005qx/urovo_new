@@ -4,6 +4,7 @@ import http.client
 import json
 import os
 import secrets
+import shutil
 import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -13,6 +14,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(*args):
     subprocess.run(args, cwd=ROOT, check=True)
+
+
+def prepare_admin():
+    frontend = ROOT / "frontend"
+    manifest = frontend / "package-lock.json"
+    output = frontend / "dist" / "index.html"
+    sources = [manifest, frontend / "package.json", frontend / "vite.config.ts", frontend / "tsconfig.json"]
+    sources.extend(p for folder in ("admin", "public") for p in (frontend / folder).rglob("*") if p.is_file())
+    if output.exists() and all(p.stat().st_mtime <= output.stat().st_mtime for p in sources):
+        return
+    npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
+    if not npm:
+        raise SystemExit("Cần Node.js và npm để đóng gói giao diện quản trị.")
+    installed = frontend / "node_modules" / ".package-lock.json"
+    if not installed.exists() or installed.stat().st_mtime < manifest.stat().st_mtime:
+        subprocess.run([npm, "ci", "--include=dev", "--no-audit", "--no-fund"], cwd=frontend, check=True)
+    subprocess.run([npm, "run", "build"], cwd=frontend, check=True)
 
 
 def api_running():
@@ -29,7 +47,7 @@ def api_running():
         health = json.loads(response.read(4096))
         if response.status == 200 and isinstance(health, dict) and health.get("status") == "ok" \
                 and "productsWithSpecs" in health:
-            print(f"API UROVO đang chạy tại {address}/api/products")
+            print(f"Trang quản trị UROVO đang chạy tại {address}/admin")
             return True
     except (OSError, ValueError, http.client.HTTPException):
         pass
@@ -45,7 +63,32 @@ def main():
     args = parser.parse_args()
     local = ROOT / ".local"
     local.mkdir(exist_ok=True, mode=0o700)
-    for name in ("pg-owner", "pg-reader"):
+    for name in ("pg-owner", "pg-reader", "pg-writer", "admin-password"):
         path = local / name
         if not path.exists():
-   
+            with path.open("x", encoding="ascii") as key:
+                key.write(secrets.token_urlsafe(32))
+        elif not path.read_text(encoding="ascii").strip():
+            raise SystemExit(f"Tệp mật khẩu bị trống {path}")
+
+    run("docker", "compose", "up", "-d", "--wait", "db")
+    psql = ["docker", "compose", "exec", "-T", "db", "psql", "-X", "-q", "-v", "ON_ERROR_STOP=1",
+            "-U", "urovo_owner", "-d", "urovo_catalog"]
+    run(*psql, "-f", "/catalog/dev-admin.sql")
+    if args.reload:
+        run(*psql, "-f", "/catalog/api.sql", "-f", "/catalog/seed.sql", "-f", "/catalog/local_images.sql")
+    run(*psql, "-f", "/catalog/check_api.sql")
+    if not args.db_only:
+        prepare_admin()
+        if not api_running():
+            run("dotnet", "run", "--project", "backend/Urovo.Api.csproj")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(error.returncode)
+    except KeyboardInterrupt:
+        raise SystemExit(130)
+

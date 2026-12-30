@@ -10,11 +10,12 @@ psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/schema.sql
 psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/seed.sql
 psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/local_images.sql
 psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/api.sql
+psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/migrations/002_admin.sql
 psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/check_api.sql
 psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/validate.sql
 ```
 
-Khi dùng Docker Desktop, xem [lệnh khởi động API](../README.md#chạy-trên-máy-phát-triển). Tệp `init-dev.sql` dành riêng cho Docker Compose của dự án. Máy chủ tự quản lý tài khoản có thể dùng phần `GRANT SELECT` trong tệp này để cấp quyền cho vai trò đọc.
+Khi dùng Docker Desktop, xem [lệnh khởi động API](../README.md#chạy-trên-máy-phát-triển). Hai tệp `init-dev.sql` và `dev-admin.sql` dùng riêng cho Docker Compose. Với máy chủ riêng, tạo hai vai trò đăng nhập `urovo_reader` và `urovo_writer` bằng công cụ quản trị PostgreSQL. Cấp quyền đọc như phần `GRANT SELECT` trong `init-dev.sql`, sau đó chạy `database/admin-grants.sql` với quyền chủ DB. Có thể đổi tên các vai trò trong lệnh cấp quyền theo cấu hình máy chủ.
 
 `check_api.sql` kiểm tra từng sản phẩm có đúng một danh mục chính, ảnh đại diện nội bộ, nguồn và thông số. Phần cuối của `validate.sql` liệt kê mọi cặp sản phẩm và thuộc tính chưa có dữ liệu, kể cả thuộc tính không áp dụng, chẳng hạn khổ giấy của máy tính bảng.
 
