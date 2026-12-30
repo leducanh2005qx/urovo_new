@@ -1,0 +1,31 @@
+.urovo-vi {
+  display: block;
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.urovo-vi > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.urovo-vi > .urovo-chu {
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  white-space: pre;
+  font: bold 1cqw/1.15 Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #0b3761;
+  background: #eff7ff;
+  border-radius: .36cqw;
+}
+.urovo-vi > .dam { background: #0d223a; color: white }
+.urovo-vi > .xanh { background: #006cb5; color: white }
+.urovo-vi > .trang { background: white; color: #123554 }
+.urovo-vi.goc > .urovo-chu { display: none }

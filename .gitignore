@@ -1,0 +1,10 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.local/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+

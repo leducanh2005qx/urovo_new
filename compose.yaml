@@ -1,0 +1,30 @@
+name: urovo-new
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: urovo_catalog
+      POSTGRES_USER: urovo_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg-owner
+    secrets:
+      - pg-owner
+      - pg-reader
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database:/catalog:ro
+      - ./database/init-dev.sql:/docker-entrypoint-initdb.d/01-catalog.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "urovo_owner", "-d", "urovo_catalog"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+secrets:
+  pg-owner:
+    file: ./.local/pg-owner
+  pg-reader:
+    file: ./.local/pg-reader
+volumes:
+  pgdata:
+

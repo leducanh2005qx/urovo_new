@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Thư viện ảnh UROVO</title>
+<style>
+{{STYLE_VI}}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#142741;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#102945;color:white;padding:28px max(4%,20px)}
+h1{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.6px;margin:0 0 22px}
+h1 span{font-weight:400;color:#cddff1}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}
+input,select,button{font:inherit;background:white;border:1px solid #dae2ea;border-radius:7px;padding:10px 12px;color:inherit;min-width:0}
+.filters>*{color:#142741}
+button{cursor:pointer;font-weight:600}
+button:hover{background:#e3f1fc}
+button:disabled{cursor:default;opacity:.5}
+main{margin:0 max(4%,20px) 32px}
+nav{display:flex;align-items:center;gap:8px;margin:18px 0}
+output{margin-right:auto}
+.translated{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;margin-right:8px}
+.translated input{width:17px;height:17px;margin:0;accent-color:#0d518e}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:5px;text-align:left;padding:12px;border-radius:11px;background:white;font-weight:400}
+.card:hover{background:white;border-color:#356eaa;box-shadow:0 6px 16px #132a4210}
+.slot{display:grid;place-items:center;container-type:size;width:100%;height:185px;overflow:hidden;background:#edf1f4;border-radius:6px;margin-bottom:6px}
+.slot>.urovo-vi{width:min(100cqw,calc(100cqh * var(--ti-le,1)))}
+.card strong{width:100%}
+.card small{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%}
+.tag{background:#e1f3ef;border-radius:5px;padding:2px 7px;color:#0c6355;font-size:12px;font-weight:600}
+dialog{padding:16px;width:min(1350px,96vw);max-height:96dvh;border:0;border-radius:14px;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#051629d9}
+body:has(dialog[open]){overflow:hidden}
+dialog nav{margin:0 0 12px;flex-wrap:wrap}
+dialog h2{font-size:18px;margin:0 auto 0 0}
+dialog .slot{height:64dvh}
+dialog button{padding:6px 10px}
+#toggle{background:#0d518e;color:white}
+#words{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none;margin:12px 0 0}
+#words li{background:#edf5fd;border-radius:6px;padding:6px 10px;font-size:14px}
+@media(max-width:740px){dialog h2{width:100%}dialog .slot{height:min(78vw,50dvh)}dialog{padding:10px}dialog nav{gap:4px}}
+small{color:#385a78}
+strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+em{font-style:normal;font-size:13px;color:#5a6676;margin-top:auto}
+@media(max-width:920px){nav{flex-wrap:wrap}output{width:100%}.translated{margin-right:auto}}
+@media(max-width:740px){.filters{grid-template-columns:1fr 1fr}.filters>input,.filters>button,.translated{grid-column:1/-1;width:100%}main nav button{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>UROVO <span> / Thư viện ảnh</span></h1>
+<div class="filters">
+<input type="search" id="search" aria-label="Tìm kiếm" placeholder="Tìm theo mã máy, tên ảnh hoặc chữ trên ảnh">
+<select id="model" aria-label="Sản phẩm"><option value="">Tất cả sản phẩm</option></select>
+<select id="kind" aria-label="Loại ảnh"><option value="">Tất cả loại ảnh</option></select>
+<button id="reset">Xóa bộ lọc</button>
+</div>
+</header>
+<main>
+<nav>
+<output id="count" aria-live="polite"></output>
+<label class="translated"><input type="checkbox" id="translated">Chỉ ảnh có bản dịch</label>
+<button id="prev">← Trước</button><span id="page"></span><button id="next">Sau →</button>
+</nav>
+<div id="grid"></div>
+</main>
+<dialog id="detail" aria-labelledby="heading">
+<nav>
+<h2 id="heading"></h2>
+<button id="back" aria-label="Ảnh trước">←</button>
+<button id="forward" aria-label="Ảnh sau">→</button>
+<button id="toggle">Xem ảnh gốc</button>
+<button id="close" autofocus>Đóng</button>
+</nav>
+<div class="slot" id="picture"></div>
+<ul id="words" aria-label="Nội dung tiếng Việt"></ul>
+</dialog>
+<script type="application/json" id="images">{{IMAGES}}</script>
+<script type="application/json" id="translations">{{DATA_VI}}</script>
+<script>{{SCRIPT_VI}}</script>
+<script>
+const all=JSON.parse(document.getElementById("images").textContent)
+const el=id=>document.getElementById(id)
+const query=el("search"), model=el("model"), kind=el("kind")
+UrovoVI.setup(JSON.parse(el("translations").textContent))
+const roles=["Ảnh đại diện","Ảnh danh mục","Ảnh bìa","Tính năng","Phụ kiện","Ứng dụng"]
+const rank=kind=>roles.includes(kind)?roles.indexOf(kind):roles.length
+const labels=all.flatMap(item=>item.labels)
+for(const [field,index] of [[model,0],[kind,1]]){
+  const names=[...new Set(labels.map(t=>t[index]).filter(Boolean))]
+  names.sort((a,b)=>(index===1?rank(a)-rank(b):0)||a.localeCompare(b,"vi",{numeric:true}))
+  for(const name of names) field.add(new Option(name,name))
+}
+const normalize=s=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/g,"d")
+let page=0
+let results=[], current=0
+const limit=24
+const dialog=el("detail")
+function show(index){
+  current=index
+  const {image,matches}=results[index]
+  const title=matches[0][2]
+  const frame=UrovoVI.create(image.url,title,false,image.icon)
+  const layers=UrovoVI.lookup(image.url)?.layers||[]
+  el("heading").textContent=title
+  el("picture").replaceChildren(frame)
+  el("back").disabled=index===0
+  el("forward").disabled=index===results.length-1
+  el("words").replaceChildren(...layers.map(layer=>{
+    const item=document.createElement("li")
+    item.textContent=layer[4].replaceAll("\n"," ")
+    return item
+  }))
+  frame.setAttribute("aria-hidden","true")
+  el("toggle").hidden=!layers.length
+  el("toggle").textContent="Xem ảnh gốc"
+  el("toggle").onclick=()=>{
+    const original=frame.classList.toggle("goc")
+    el("toggle").textContent=original?"Xem tiếng Việt":"Xem ảnh gốc"
+    el("words").style.display=original?"none":""
+  }
+  el("words").style.display=""
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+}
+el("close").onclick=()=>dialog.close()
+el("back").onclick=()=>show(current-1)
+el("forward").onclick=()=>show(current+1)
+dialog.onkeydown=e=>{
+  if(e.key==="ArrowRight")el("forward").click()
+  if(e.key==="ArrowLeft")el("back").click()
+}
+dialog.onclick=e=>{
+  const b=dialog.getBoundingClientRect()
+  if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close()
+}
+function render(){
+  const q=normalize(query.value.trim())
+  results=[]
+  for(const image of all){
+    const layers=UrovoVI.lookup(image.url)?.layers||[]
+    if(el("translated").checked&&!layers.length)continue
+    const matches=image.labels.filter(([m,k,t])=>
+      (!model.value || model.value===m) && (!kind.value || kind.value===k) &&
+      normalize([m,k,t,...layers.map(layer=>layer[4])].join(" ").replaceAll("\n"," ")).includes(q))
+    if(matches.length) results.push({image,matches,layers})
+  }
+  results.sort((a,b)=>rank(a.matches[0][1])-rank(b.matches[0][1]))
+  const pages=Math.max(1,Math.ceil(results.length/limit))
+  el("count").textContent=results.length+" / "+all.length+" ảnh · Bấm vào ảnh để xem chi tiết"
+  el("page").textContent=(page+1)+" / "+pages
+  el("prev").disabled=page===0
+  el("next").disabled=page>=pages-1
+  const grid=el("grid")
+  grid.replaceChildren()
+  for(const [offset,{image,matches,layers}] of results.slice(page*limit,(page+1)*limit).entries()){
+    const card=document.createElement("button")
+    card.className="card"
+    card.onclick=()=>show(page*limit+offset)
+    const [m,k,t]=matches[0]
+    card.title=t
+    card.setAttribute("aria-label","Xem "+t)
+    const slot=document.createElement("span")
+    slot.className="slot"
+    slot.append(UrovoVI.create(image.url,t,true,image.icon))
+    card.append(slot)
+    const format=image.url.split(".").pop().toUpperCase()
+    for(const [tag,label] of [["small",k],["strong",t],["em",format==="SVG"?"Ảnh véc-tơ · SVG":image.size+" · "+format]]){
+      const text=document.createElement(tag)
+      text.textContent=label
+      if(tag==="small" && layers.length){
+        const badge=document.createElement("span")
+        badge.className="tag"
+        badge.textContent="Có bản dịch"
+        text.append(badge)
+      }
+      card.append(text)
+    }
+    grid.append(card)
+  }
+}
+function refresh(){page=0;render()}
+for(const field of [query,model,kind,el("translated")])field.oninput=refresh
+el("reset").onclick=()=>{query.value=model.value=kind.value="";el("translated").checked=false;refresh()}
+el("prev").onclick=()=>{page--;render()}
+el("next").onclick=()=>{page++;render()}
+render()
+</script>
+</body>
+</html>

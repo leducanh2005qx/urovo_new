@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Drop-Tested Reliability</title>
+  <defs>
+    <linearGradient id="shieldBlue" x1="12" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#006CF2"/>
+      <stop offset=".54" stop-color="#008FFA"/>
+      <stop offset="1" stop-color="#00BCEE"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#shieldBlue)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Outer ruggedized shell -->
+    <path d="M19.5 11.5h25L47 17l5.3 4.2c1.1 16.7-7.3 27.8-20.3 36.3-13-8.5-21.4-19.6-20.3-36.3L17 17Z" stroke-width="3.2"/>
+    <!-- Inner shield -->
+    <path d="M23.3 22.7h17.4c1.5 11.2-3.7 19.5-8.7 23.9-5-4.4-10.2-12.7-8.7-23.9Z" stroke-width="2.7"/>
+    <!-- Fastening markers -->
+    <circle cx="19.6" cy="20.7" r="1.45" fill="url(#shieldBlue)" stroke="none"/>
+    <circle cx="44.4" cy="20.7" r="1.45" fill="url(#shieldBlue)" stroke="none"/>
+    <circle cx="32" cy="51.2" r="1.6" fill="url(#shieldBlue)" stroke="none"/>
+  </g>
+</svg>

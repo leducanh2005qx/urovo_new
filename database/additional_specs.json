@@ -1,0 +1,647 @@
+{
+  "fields": [
+    {
+      "Mã": "cam_bien_quet",
+      "Tên hiển thị": "Cảm biến quét",
+      "Nhóm": "Thu thập dữ liệu",
+      "Dùng để lọc": 0
+    },
+    {
+      "Mã": "chip_rfid",
+      "Tên hiển thị": "Chip RFID",
+      "Nhóm": "RFID",
+      "Dùng để lọc": 1
+    },
+    {
+      "Mã": "tan_so_rfid",
+      "Tên hiển thị": "Dải tần RFID",
+      "Nhóm": "RFID",
+      "Dùng để lọc": 0
+    },
+    {
+      "Mã": "tam_doc_rfid",
+      "Tên hiển thị": "Khoảng cách đọc thẻ",
+      "Nhóm": "RFID",
+      "Dùng để lọc": 0
+    },
+    {
+      "Mã": "toc_do_rfid",
+      "Tên hiển thị": "Tốc độ đọc thẻ",
+      "Nhóm": "RFID",
+      "Dùng để lọc": 0
+    },
+    {
+      "Mã": "cong_nghe_in",
+      "Tên hiển thị": "Công nghệ in",
+      "Nhóm": "In ấn",
+      "Dùng để lọc": 1
+    },
+    {
+      "Mã": "do_phan_giai_in",
+      "Tên hiển thị": "Độ phân giải in",
+      "Nhóm": "In ấn",
+      "Dùng để lọc": 1
+    },
+    {
+      "Mã": "toc_do_in",
+      "Tên hiển thị": "Tốc độ in",
+      "Nhóm": "In ấn",
+      "Dùng để lọc": 0
+    },
+    {
+      "Mã": "kho_in",
+      "Tên hiển thị": "Chiều rộng vùng in",
+      "Nhóm": "In ấn",
+      "Dùng để lọc": 0
+    },
+    {
+      "Mã": "kho_giay",
+      "Tên hiển thị": "Khổ giấy",
+      "Nhóm": "In ấn",
+      "Dùng để lọc": 1
+    }
+  ],
+  "products": {
+    "sr5750": {
+      "source": "https://www.urovo.com/products/wearables/sr5750",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "pin_mah": 1150,
+        "man_hinh_inch": 2.1,
+        "do_phan_giai": "410 × 502",
+        "kich_thuoc": "60 × 58 × 14",
+        "trong_luong_g": 70,
+        "camera_sau_mp": 13,
+        "nfc": "Có",
+        "dau_quet": "1D/2D tiêu chuẩn, tùy chọn tầm xa",
+        "wifi": "Wi-Fi 6",
+        "nhiet_do": "−20 đến 50 °C",
+        "chuan_ip": "IP67",
+        "chong_roi_m": 1.8
+      }
+    },
+    "sr5600": {
+      "source": "https://www.urovo.com/products/wearables/sr5600",
+      "specs": {
+        "bluetooth": "5.3",
+        "nfc": "Ghép nối",
+        "pin_mah": 950,
+        "kich_thuoc": "63 × 33 × 19,5",
+        "chuan_ip": "IP65",
+        "chong_roi_m": 1.8,
+        "cam_bien_quet": "CMOS 1280 × 1080, 60 khung hình/giây"
+      }
+    },
+    "u2s": {
+      "source": "https://www.urovo.com/products/wearables/u2s",
+      "specs": {
+        "cpu_ghz": 2.4,
+        "os": "Android 14",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "pin_mah": 3360,
+        "man_hinh_inch": 4,
+        "do_phan_giai": "480 × 800",
+        "kich_thuoc": "118 × 91 × 18",
+        "trong_luong_g": 275,
+        "camera_sau_mp": 13,
+        "nfc": "Có",
+        "wifi": "Wi-Fi 6E",
+        "bluetooth": "5.3",
+        "nhiet_do": "−20 đến 60 °C",
+        "chuan_ip": "IP65",
+        "chong_roi_m": 1.5
+      }
+    },
+    "upad": {
+      "source": "https://www.urovo.com/products/tablets/upad",
+      "specs": {
+        "cpu_ghz": 2.2,
+        "os": "Android 16 (nâng cấp đến 20)",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "cau_hinh_tuy_chon": "8 GB + 128 GB (tùy chọn)",
+        "pin_mah": 8000,
+        "man_hinh_inch": 11,
+        "do_phan_giai": "1920 × 1200",
+        "kich_thuoc": "256 × 169 × 9",
+        "trong_luong_g": 542,
+        "nfc": "Có",
+        "dau_quet": "1D/2D tiêu chuẩn, tùy chọn FlexRange",
+        "camera_truoc_mp": 8,
+        "camera_sau_mp": 16,
+        "rfid_uhf": "Tùy chọn",
+        "tam_doc_rfid": "Tối đa 1,5 m với đầu đọc tùy chọn",
+        "wifi": "Wi-Fi 6E",
+        "di_dong": "4G",
+        "bluetooth": "5.2",
+        "nhiet_do": "−20 đến 50 °C",
+        "chuan_ip": "IP54",
+        "chong_roi_m": "1,2 (có ốp bảo vệ)"
+      }
+    },
+    "u100": {
+      "source": "https://www.urovo.com/products/tablets/u100",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 3,
+        "rom_gb": 32,
+        "man_hinh_inch": 10.1,
+        "do_phan_giai": "800 × 1280",
+        "kich_thuoc": "248,8 × 214,2 × 48",
+        "trong_luong_g": 710,
+        "nfc": "Có",
+        "dau_quet": "1D/2D tích hợp",
+        "rfid_uhf": "Tùy chọn",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "nhiet_do": "0 đến 50 °C"
+      }
+    },
+    "p8100p": {
+      "source": "https://www.urovo.com/products/tablets/p8100p",
+      "specs": {
+        "os": "Android 13 / Android 16",
+        "cpu_ghz": "2,45 (bản 4G) hoặc 2,4 (bản 5G)",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "cau_hinh_tuy_chon": "8 GB + 128 GB (tùy chọn)",
+        "pin_mah": 10000,
+        "man_hinh_inch": 10.1,
+        "do_phan_giai": "1200 × 1920",
+        "kich_thuoc": "255,4 × 175 × 18,5",
+        "di_dong": "4G hoặc 5G tùy phiên bản",
+        "wifi": "802.11ax Ready (4G) hoặc Wi-Fi 6E (5G)",
+        "bluetooth": "5.0 (4G) hoặc 5.2 (5G)",
+        "dau_quet": "1D/2D",
+        "camera_truoc_mp": 5,
+        "camera_sau_mp": 13,
+        "nfc": "Có",
+        "nhiet_do": "−20 đến 60 °C",
+        "chuan_ip": "IP67",
+        "chong_roi_m": 1.2
+      }
+    },
+    "p8100-4g": {
+      "source": "https://www.urovo.com/products/tablets/p8100-4g",
+      "specs": {
+        "cpu_ghz": 2.45,
+        "os": "Android 13",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "cau_hinh_tuy_chon": "8 GB + 128 GB (tùy chọn)",
+        "pin_mah": 8400,
+        "man_hinh_inch": 8,
+        "do_phan_giai": "1280 × 800",
+        "kich_thuoc": "253,8 × 146 × 16,5",
+        "trong_luong_g": 728,
+        "dau_quet": "1D/2D",
+        "camera_truoc_mp": 5,
+        "camera_sau_mp": 13,
+        "wifi": "802.11ax Ready",
+        "di_dong": "4G",
+        "bluetooth": "5.0",
+        "nhiet_do": "−20 đến 60 °C",
+        "chuan_ip": "IP67",
+        "chong_roi_m": 1.2
+      }
+    },
+    "dt50d": {
+      "source": "https://www.urovo.com/products/handheld-rfid-readers/dt50d",
+      "specs": {
+        "cpu_ghz": 2.45,
+        "os": "Android 11 / Android 13",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "man_hinh_inch": 5.7,
+        "do_phan_giai": "720 × 1440",
+        "dau_quet": "1D/2D",
+        "camera_truoc_mp": 5,
+        "rfid_uhf": "Tích hợp",
+        "di_dong": "4G",
+        "wifi": "802.11a/b/g/n/ac",
+        "chuan_ip": "IP67",
+        "nhiet_do": "−20 đến 60 °C",
+        "chong_roi_m": 1.5,
+        "pin_mah": 5000,
+        "kich_thuoc": "162,8 × 76 × 13,6 (dày tối đa 21,9)",
+        "trong_luong_g": 307,
+        "camera_sau_mp": 13,
+        "tan_so_rfid": "865–868 / 902–928 MHz",
+        "tam_doc_rfid": "Tối đa 1,5 m, tùy chọn 3 m",
+        "toc_do_rfid": "50 thẻ/giây",
+        "bluetooth": "BR/EDR và BLE"
+      }
+    },
+    "rfg91": {
+      "source": "https://www.urovo.com/products/rfid-sleds/rfg91",
+      "specs": {
+        "rfid_uhf": "Tích hợp",
+        "chip_rfid": "Impinj E710",
+        "pin_mah": 4900,
+        "cau_hinh_tuy_chon": "Pin mở rộng 6.700 mAh",
+        "kich_thuoc": "147,7 × 141,7 × 80",
+        "trong_luong_g": 390,
+        "tan_so_rfid": "865–868 / 902–928 MHz",
+        "tam_doc_rfid": "Trên 15 m trong phòng thí nghiệm",
+        "toc_do_rfid": "Từ 1.300 thẻ/giây trong phòng thí nghiệm",
+        "nhiet_do": "−20 đến 50 °C",
+        "chuan_ip": "IP67",
+        "chong_roi_m": 1.5
+      }
+    },
+    "dt50p": {
+      "source": "https://www.urovo.com/products/handheld-rfid-readers/dt50p",
+      "specs": {
+        "cpu_ghz": 2.45,
+        "os": "Android 11 / Android 13",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "man_hinh_inch": 5.7,
+        "do_phan_giai": "720 × 1440",
+        "dau_quet": "1D/2D",
+        "camera_truoc_mp": 5,
+        "rfid_uhf": "Tích hợp",
+        "di_dong": "4G",
+        "wifi": "802.11ax Ready",
+        "chuan_ip": "IP67",
+        "nhiet_do": "−20 đến 60 °C",
+        "chong_roi_m": 1.2,
+        "chip_rfid": "Impinj E710",
+        "pin_mah": 9000,
+        "kich_thuoc": "143,3 × 169 × 90,5",
+        "trong_luong_g": 678,
+        "tam_doc_rfid": "Trên 20 m tùy môi trường",
+        "toc_do_rfid": "Từ 1.300 thẻ/giây tùy môi trường",
+        "bluetooth": "EDR và BLE"
+      }
+    },
+    "dt50p-lite": {
+      "source": "https://www.urovo.com/products/handheld-rfid-readers/dt50p-lite",
+      "specs": {
+        "cpu_ghz": 2.45,
+        "os": "Android 13",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "man_hinh_inch": 5.7,
+        "do_phan_giai": "720 × 1440",
+        "dau_quet": "1D/2D",
+        "camera_truoc_mp": 5,
+        "rfid_uhf": "Tích hợp",
+        "di_dong": "4G",
+        "wifi": "802.11ax Ready",
+        "chuan_ip": "IP67",
+        "nhiet_do": "−20 đến 60 °C",
+        "chong_roi_m": 1.5,
+        "chip_rfid": "Impinj E710",
+        "pin_mah": 6500,
+        "kich_thuoc": "132 × 162,6 × 78",
+        "trong_luong_g": 498,
+        "tam_doc_rfid": "Từ 15 m tùy môi trường",
+        "toc_do_rfid": "Từ 1.300 thẻ/giây tùy môi trường"
+      }
+    },
+    "fr7000-series": {
+      "source": "https://www.urovo.com/products/fixed-rfid-readers/fr7000-series",
+      "specs": {
+        "rfid_uhf": "Tích hợp",
+        "chip_rfid": "Impinj E710",
+        "kich_thuoc": "130 × 130 × 50 (6 dBi) hoặc 257 × 257 × 52 (9 dBi)",
+        "trong_luong_g": "600 (6 dBi) hoặc 1.800 (9 dBi)",
+        "tan_so_rfid": "860–960 MHz tùy khu vực",
+        "tam_doc_rfid": "Trên 7 m (6 dBi) hoặc trên 12 m (9 dBi)",
+        "toc_do_rfid": "Từ 1.300 thẻ/giây",
+        "chuan_ip": "IP67",
+        "nhiet_do": "−10 đến 55 °C"
+      }
+    },
+    "fr2000": {
+      "source": "https://www.urovo.com/products/fixed-rfid-readers/fr2000",
+      "specs": {
+        "rfid_uhf": "Tích hợp",
+        "chip_rfid": "Impinj E710",
+        "kich_thuoc": "325 × 325 × 20",
+        "trong_luong_g": 1850,
+        "tan_so_rfid": "840–960 MHz, có thể tùy chỉnh",
+        "tam_doc_rfid": "0–50 cm",
+        "chuan_ip": "IP54",
+        "nhiet_do": "−20 đến 50 °C"
+      }
+    },
+    "fr1000": {
+      "source": "https://www.urovo.com/products/fixed-rfid-readers/fr1000",
+      "specs": {
+        "rfid_uhf": "Tích hợp",
+        "chip_rfid": "Impinj E710",
+        "cpu_ghz": 1.6,
+        "os": "Android 10",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "kich_thuoc": "180 × 128 × 28",
+        "toc_do_rfid": "Từ 1.300 thẻ/giây",
+        "wifi": "2,4 GHz / 5 GHz",
+        "nhiet_do": "−30 đến 70 °C"
+      }
+    },
+    "k388-pro": {
+      "source": "https://www.urovo.com/products/rfid-printers/k388-pro",
+      "specs": {
+        "cpu_ghz": 2.4,
+        "os": "Android 14",
+        "ram_gb": 4,
+        "rom_gb": 64,
+        "pin_mah": 3000,
+        "man_hinh_inch": 5.5,
+        "do_phan_giai": "720 × 1440",
+        "kich_thuoc": "185 × 85 × 137",
+        "trong_luong_g": 800,
+        "dau_quet": "1D/2D",
+        "camera_truoc_mp": 5,
+        "camera_sau_mp": 13,
+        "rfid_uhf": "Tùy chọn ghi thẻ",
+        "cong_nghe_in": "In nhiệt trực tiếp",
+        "toc_do_in": "Tối đa 120 mm/giây",
+        "kho_in": "Tối đa 58 mm",
+        "wifi": "Wi-Fi 6E",
+        "nhiet_do": "−20 đến 60 °C",
+        "chong_roi_m": 1.5
+      }
+    },
+    "d81r-series": {
+      "source": "https://www.urovo.com/products/rfid-printers/d81r-series",
+      "specs": {
+        "cpu_ghz": 0.5,
+        "kich_thuoc": "280 × 190 × 198,3",
+        "trong_luong_g": 2700,
+        "rfid_uhf": "Ghi thẻ UHF",
+        "cong_nghe_in": "In nhiệt trực tiếp và truyền nhiệt",
+        "do_phan_giai_in": "203 dpi (D812R) hoặc 300 dpi (D813R)",
+        "toc_do_in": "Tối đa 101,6 mm/giây khi in và ghi thẻ",
+        "kho_in": "Tối đa 104 mm (D812R) hoặc 108,4 mm (D813R)",
+        "wifi": "2,4 GHz (tùy chọn)",
+        "bluetooth": "2.1 SPP và BLE 4.2 (tùy chọn)",
+        "nhiet_do": "5 đến 40 °C"
+      }
+    },
+    "k180": {
+      "source": "https://www.urovo.com/products/barcode-scanners/k180",
+      "specs": {
+        "cam_bien_quet": "CMOS 1280 × 1080, 60 khung hình/giây",
+        "dau_quet": "1D/2D",
+        "nhiet_do": "−20 đến 50 °C",
+        "kich_thuoc": "138,5 × 42,3 × 36,9",
+        "trong_luong_g": 95,
+        "pin_mah": 2500,
+        "bluetooth": "5.2"
+      }
+    },
+    "k220": {
+      "source": "https://www.urovo.com/products/barcode-scanners/k220",
+      "specs": {
+        "cam_bien_quet": "CMOS 1280 × 1080, 60 khung hình/giây",
+        "dau_quet": "1D/2D và DPM",
+        "nhiet_do": "−20 đến 50 °C",
+        "kich_thuoc": "98 × 72 × 186",
+        "trong_luong_g": 238,
+        "pin_mah": 3200,
+        "chuan_ip": "IP54",
+        "chong_roi_m": 1.8
+      }
+    },
+    "k200": {
+      "source": "https://www.urovo.com/products/barcode-scanners/k200",
+      "specs": {
+        "cam_bien_quet": "CMOS 1280 × 1080, 60 khung hình/giây",
+        "dau_quet": "1D/2D và DPM",
+        "nhiet_do": "−20 đến 50 °C",
+        "kich_thuoc": "72 × 98 × 186",
+        "trong_luong_g": 200,
+        "chuan_ip": "IP54",
+        "chong_roi_m": 1.8
+      }
+    },
+    "k389": {
+      "source": "https://www.urovo.com/products/mobile-printers/k389",
+      "specs": {
+        "cpu_ghz": 0.24,
+        "pin_mah": 3200,
+        "kich_thuoc": "115 × 115 × 58",
+        "trong_luong_g": 390,
+        "man_hinh_inch": 0.91,
+        "do_phan_giai": "128 × 32",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "100 mm/giây khi mật độ in là 12,5%",
+        "kho_in": "Tối đa 72 mm",
+        "kho_giay": "25–80 mm",
+        "bluetooth": "2.1 và BLE 4.0",
+        "wifi": "Wi-Fi 5",
+        "nhiet_do": "−10 đến 50 °C",
+        "chong_roi_m": 2
+      }
+    },
+    "k419": {
+      "source": "https://www.urovo.com/products/mobile-printers/k419",
+      "specs": {
+        "pin_mah": 1600,
+        "kich_thuoc": "168 × 113 × 68",
+        "trong_luong_g": 507,
+        "cong_nghe_in": "In nhiệt trực tiếp",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "90 mm/giây",
+        "kho_giay": "46–110 mm",
+        "bluetooth": "Có",
+        "wifi": "2,4 GHz (tùy chọn)",
+        "nhiet_do": "0 đến 50 °C",
+        "chong_roi_m": 1.5
+      }
+    },
+    "k329": {
+      "source": "https://www.urovo.com/products/mobile-printers/k329",
+      "specs": {
+        "pin_mah": 2500,
+        "kich_thuoc": "118 × 105 × 62",
+        "trong_luong_g": 450,
+        "cong_nghe_in": "In nhiệt trực tiếp",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "Tối đa 120 mm/giây",
+        "kho_in": "Tối đa 72 mm",
+        "kho_giay": "30–80 mm",
+        "bluetooth": "4.2, tùy chọn 5.0",
+        "wifi": "2,4 GHz / 5 GHz (tùy chọn)",
+        "nfc": "Ghép nối",
+        "nhiet_do": "0 đến 50 °C",
+        "chong_roi_m": 1.5
+      }
+    },
+    "i5300": {
+      "source": "https://www.urovo.com/products/keypad-smart-pos/i5300",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 2,
+        "rom_gb": 16,
+        "pin_mah": 5200,
+        "kich_thuoc": "174 × 81 × 60",
+        "trong_luong_g": 416,
+        "dau_quet": "Quét 1D/2D bằng camera",
+        "kho_giay": "58 mm",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "60–70 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 3.5,
+        "do_phan_giai": "320 × 480"
+      }
+    },
+    "i5300l": {
+      "source": "https://www.urovo.com/products/full-touch-smart-pos/i5300l",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 2,
+        "rom_gb": 16,
+        "pin_mah": 5200,
+        "kich_thuoc": "174 × 81 × 60",
+        "trong_luong_g": 416,
+        "dau_quet": "Quét 1D/2D bằng camera",
+        "kho_giay": "58 mm",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "60–70 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 5,
+        "do_phan_giai": "480 × 854",
+        "cau_hinh_tuy_chon": "Bộ nhớ 3 GB + 32 GB, độ phân giải 720 × 1280 hoặc màn hình phụ 2 inch (tùy chọn)"
+      }
+    },
+    "i9000s": {
+      "source": "https://www.urovo.com/products/full-touch-smart-pos/i9000s",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 3,
+        "rom_gb": 32,
+        "pin_mah": 5000,
+        "kich_thuoc": "184 × 81 × 51",
+        "trong_luong_g": 521,
+        "dau_quet": "Camera sau, đầu quét 2D tùy chọn",
+        "kho_giay": "58 mm",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "50–70 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 5,
+        "do_phan_giai": "720 × 1280",
+        "camera_sau_mp": 5,
+        "nfc": "Có"
+      }
+    },
+    "i9100": {
+      "source": "https://www.urovo.com/products/full-touch-smart-pos/i9100",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 2,
+        "rom_gb": 16,
+        "pin_mah": 5200,
+        "kich_thuoc": "188 × 81 × 61",
+        "trong_luong_g": 457,
+        "dau_quet": "Quét 1D/2D bằng camera",
+        "kho_giay": "58 mm",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "60–70 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 5.5,
+        "do_phan_giai": "1280 × 720",
+        "camera_sau_mp": 2,
+        "cau_hinh_tuy_chon": "Camera sau 5 MP hoặc 16 MP, camera trước 2 MP (tùy chọn)"
+      }
+    },
+    "i9200": {
+      "source": "https://www.urovo.com/products/full-touch-smart-pos/i9200",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 2,
+        "rom_gb": 16,
+        "pin_mah": 5000,
+        "kich_thuoc": "213,6 × 79 × 48,8",
+        "trong_luong_g": 363,
+        "dau_quet": "Camera, đầu quét tùy chọn",
+        "kho_giay": "58 mm",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "60–80 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 5.5,
+        "do_phan_giai": "720 × 1440",
+        "camera_sau_mp": 5,
+        "cau_hinh_tuy_chon": "CPU 8 nhân, bộ nhớ 3 GB + 32 GB, camera sau 16 MP (tùy chọn)"
+      }
+    },
+    "i9600": {
+      "source": "https://www.urovo.com/products/full-touch-smart-pos/i9600",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 2,
+        "rom_gb": 16,
+        "pin_mah": 5000,
+        "kich_thuoc": "201 × 79 × 61",
+        "trong_luong_g": 417,
+        "dau_quet": "Camera, đầu quét tùy chọn",
+        "kho_giay": "58 mm",
+        "toc_do_in": "80 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 6.745,
+        "do_phan_giai": "720 × 1600",
+        "camera_sau_mp": 5,
+        "cau_hinh_tuy_chon": "CPU 8 nhân, bộ nhớ 3 GB + 32 GB, camera sau 16 MP, màn hình phụ 2,5 inch (tùy chọn)",
+        "nfc": "Có"
+      }
+    },
+    "i9200-softpos": {
+      "source": "https://www.urovo.com/products/softpos/i9200",
+      "specs": {
+        "cpu_ghz": 2,
+        "os": "Android 13",
+        "ram_gb": 3,
+        "rom_gb": 32,
+        "pin_mah": 5000,
+        "kich_thuoc": "213,6 × 79 × 48,8",
+        "trong_luong_g": 343,
+        "dau_quet": "Camera, đầu quét tùy chọn",
+        "kho_giay": "58 mm",
+        "do_phan_giai_in": "203 dpi",
+        "toc_do_in": "60–80 mm/giây",
+        "wifi": "802.11a/b/g/n/ac",
+        "bluetooth": "5.0",
+        "di_dong": "4G",
+        "nhiet_do": "0 đến 50 °C",
+        "man_hinh_inch": 5.5,
+        "do_phan_giai": "720 × 1440",
+        "camera_sau_mp": 5,
+        "cau_hinh_tuy_chon": "CPU 8 nhân, camera sau 16 MP, đầu quét 2D (tùy chọn)",
+        "nfc": "Tùy chọn"
+      }
+    }
+  }
+}
