@@ -127,4 +127,3 @@ Khách nhận mã và trạng thái tiếp nhận. Nhân viên dùng `GET /api/a
 ```
 
 Thông tin khách hàng được lưu trong PostgreSQL. Hệ thống chưa gửi thư hoặc báo giá tự động. Tần suất mặc định cho mỗi địa chỉ IP là 6 yêu cầu khách hàng và 12 lần đăng nhập hoặc đổi mật khẩu mỗi phút.
-

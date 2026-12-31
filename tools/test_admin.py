@@ -194,9 +194,11 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(len(detail["categories"]), 2)
         cover_id = read(base + "/images")[0]["id"]
         admin("DELETE", f"{base}/images/{cover_id}", expected=404)
-        other = next(p for p in (ROOT / "public/uploads/urovo").rglob("*.png")
-                     if 40000 <= p.stat().st_size < 200000 and p != image)
-        second = self.call("POST", "/api/admin/media", 201, other.read_bytes(), token, "image/png")
+        # Kiểm tra cả tải lên và liên kết ảnh WebP với một sản phẩm.
+        other = next(p for p in (ROOT / "public/uploads/urovo").rglob("*.webp")
+                     if 40000 <= p.stat().st_size < 200000)
+        second = self.call("POST", "/api/admin/media", 201, other.read_bytes(), token, "image/webp")
+        self.assertTrue(second["url"].endswith(".webp"))
         photo = dict(url=second["url"], title="Ảnh phụ", type="Tính năng", sortOrder=2)
         photo_id = admin("POST", base + "/images", photo, 201)["id"]
         admin("PUT", f"{base}/images/{photo_id}", dict(photo, title="Đã đổi"))

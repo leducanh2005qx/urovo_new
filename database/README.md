@@ -23,6 +23,30 @@ Open [the offline gallery](../anh-urovo.html) locally. Keep it next to `public/`
 
 Run `local_images.sql` after the seed for a local image library. It links product images to `product_assets.storage_url` and accessory images to `product_accessories.storage_image_url`. Existing custom storage paths outside `/uploads/urovo/` are preserved. Covers have `asset_type = 'Ảnh đại diện'`. Gallery images for accessories without an existing relation are recorded as product assets with `asset_type = 'Phụ kiện'`. Other site artwork and the source pages are indexed in `urovo_images.json`. A single file can serve multiple products.
 
+## Ảnh WebP
+
+Trong `urovo_images.json`, trường `sha256` thuộc về tệp đang phục vụ trên website.
+Trường `original_sha256` nhận diện ảnh trước khi nén. Khi chạy lại lệnh `publish`,
+công cụ dùng mã này để lấy lại bản WebP tương ứng và giữ nguyên liên kết đã xuất bản.
+Ảnh do quản trị viên tải lên trong thư mục `managed` được lưu riêng.
+
+Với PostgreSQL tự quản lý đã có dữ liệu cũ, sao lưu rồi chạy
+`psql -v ON_ERROR_STOP=1 -d urovo_catalog -f database/migrations/003_webp.sql`
+sau khi tạo các bảng quản trị. Tệp SQL chỉ chuyển các đường dẫn cũ đã biết và khóa dịch
+liên quan. Có thể chạy lại an toàn. Khi tạo cơ sở dữ liệu mới, `local_images.sql` đã chứa đường dẫn mới.
+
+Để thử nén ảnh PNG và JPEG trong danh mục, chạy từ thư mục gốc dự án.
+
+```powershell
+dotnet run --project tools/OptimizeImages -c Release -- --sample
+dotnet run --project tools/OptimizeImages -c Release
+```
+
+Kết quả thử nằm trong `tools/OptimizeImages/bin/candidates/`, ngoài phạm vi Git.
+Lệnh thứ hai tạo `index.json` để so sánh kích thước và kiểm tra từng tệp trước khi sử dụng.
+Công cụ giữ nguyên ảnh đang phục vụ. Khi thay ảnh, cần cập nhật cùng lúc đường dẫn,
+mã tệp, khóa bản dịch, thư viện HTML và dữ liệu SQL.
+
 ## Dùng ảnh tiếng Việt
 
 Mở [thư viện ảnh](../anh-urovo.html) cạnh thư mục `public`. Chọn **Chỉ ảnh có bản dịch** để lọc ảnh có lớp chữ. Bấm vào ảnh để đọc nội dung bên dưới hoặc chọn **Xem ảnh gốc** để đối chiếu. Ô tìm kiếm nhận tiếng Việt có dấu và không dấu.

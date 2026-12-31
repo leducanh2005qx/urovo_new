@@ -317,8 +317,31 @@ def image_details(data):
         return ext, f"{im.width} × {im.height}"
 
 
-def save_image(files, row, data):
+def optimized_images():
+    """Tìm bản WebP đã duyệt bằng mã ảnh từ nguồn, kể cả khi URL nguồn đổi."""
+    index = ROOT / "database/urovo_images.json"
+    if not index.exists():
+        return {}
+    images = json.loads(index.read_text(encoding="utf-8"))["images"]
+    fields = ("storage_url", "sha256", "size", "bytes", "original_sha256")
+    return {
+        item["original_sha256"]: {key: item[key] for key in fields}
+        for item in images if item.get("original_sha256")
+    }
+
+
+def save_image(files, row, data, optimized=None):
     digest = hashlib.sha256(data).hexdigest()
+    # Khi dựng lại thư viện, giữ đường dẫn WebP và khóa dịch đã dùng trong SQL.
+    if digest not in files and optimized and digest in optimized:
+        version = optimized[digest]
+        path = (ROOT / "public" / version["storage_url"].lstrip("/")).resolve()
+        # Dừng xuất toàn bộ thay vì ghi danh mục thiếu ảnh đã dùng trên website.
+        if not path.is_relative_to(MEDIA.resolve()) or path.suffix != ".webp":
+            raise RuntimeError(f"Đường dẫn không hợp lệ: {path}")
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != version["sha256"]:
+            raise RuntimeError(f"Thiếu hoặc sai bản WebP: {path}")
+        files[digest] = version
     if digest not in files:
         ext, size = image_details(data)
         if row["products"]:
@@ -473,6 +496,7 @@ def write_catalog(report, products):
 
 def publish(cache, urls, products):
     files, rows, failed = {}, [], {}
+    optimized = optimized_images()
     log = cache / "image_errors.json"
     errors = json.loads(log.read_text()) if log.is_file() else {}
     for url, row in urls.items():
@@ -482,7 +506,7 @@ def publish(cache, urls, products):
             failed[url] = {"error": errors.get(url, "missing"), **row}
             continue
         try:
-            save_image(files, row, path.read_bytes())
+            save_image(files, row, path.read_bytes(), optimized)
         except (ValueError, OSError, ET.ParseError) as exc:
             failed[url] = {"error": str(exc), **row}
             continue

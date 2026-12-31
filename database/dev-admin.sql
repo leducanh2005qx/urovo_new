@@ -1,5 +1,6 @@
 \set ON_ERROR_STOP on
 \i /catalog/migrations/002_admin.sql
+\i /catalog/migrations/003_webp.sql
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'urovo_writer') THEN

@@ -19,6 +19,16 @@ Lần đầu, lệnh tạo mật khẩu ngẫu nhiên trong `.local/`, khởi đ
 - Mã giao diện nằm ở `frontend/site/`. Tệp `main.tsx` chọn trang theo địa chỉ, `catalog.ts` đọc API và `shared.tsx` hiển thị ảnh với lớp chữ tiếng Việt. Tệp ảnh gốc lưu trong `public/uploads/urovo/`.
 - Nội dung giới thiệu công ty nằm trong `Company.tsx`, hình minh họa trong `art.ts`, nội dung ngành nghề và phần mềm trong `content.ts`, tin bài trong `articles.ts`. Sửa những tệp này rồi đóng gói lại để cập nhật nội dung. Các thay đổi sản phẩm trong quản trị có hiệu lực khi tải lại trang.
 
+## Thư viện ảnh khi chuyển máy
+
+Ảnh đã được tối ưu trong `public/uploads/urovo/`. Sau khi tải mã từ GitHub, chạy
+`python -X utf8 tools/start_backend.py` như bình thường. Lệnh này tự cập nhật liên kết ảnh cũ
+trên ổ PostgreSQL đã có bằng `database/migrations/003_webp.sql`. Nếu máy chủ đang chạy
+khi thay bộ ảnh, dừng bằng Ctrl+C rồi khởi động lại để đọc đúng lớp chữ.
+
+Để kiểm tra ảnh, mã tệp, lớp chữ và các đường dẫn nội bộ, chạy
+`python -X utf8 tools/test_images.py`. Xem [cách quản lý bản WebP](database/README.md#ảnh-webp).
+
 ## Sử dụng trang quản trị
 
 - **Tổng quan** hiển thị số sản phẩm, danh mục, ảnh và yêu cầu mới theo quyền. Chọn một thanh trong biểu đồ để lọc sản phẩm của danh mục tương ứng.
