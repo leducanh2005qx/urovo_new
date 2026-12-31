@@ -47,3 +47,13 @@ public sealed class ProductQuery
     }
 }
 
+// Chỉ gửi thuộc tính được phép lọc. Ảnh tính năng và phụ kiện tải ở trang chi tiết.
+public sealed record ShowcaseProduct(ProductCard Card)
+{
+    public string? MenuImage { get; set; }
+    public List<string> Categories { get; } = [];
+    public List<ShowcaseAttribute> Attributes { get; } = [];
+}
+
+public sealed record ShowcaseAttribute(string Code, string Name, string? Unit, string Value);
+

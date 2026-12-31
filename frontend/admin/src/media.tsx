@@ -29,6 +29,7 @@ declare global {
   interface Window {
     UrovoVI: {
       setup: (data: Record<string, Translation>) => void
+      lookup: (url: string) => Translation | undefined
       create: (url: string, title: string) => HTMLElement
     }
   }

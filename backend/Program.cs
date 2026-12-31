@@ -85,32 +85,25 @@ app.UseWhen(ctx => ctx.Request.Path.StartsWithSegments("/uploads/urovo") ||
         }
     }));
 
-var adminRoot = Path.GetFullPath("../frontend/dist", root);
-if (!File.Exists(Path.Combine(adminRoot, "index.html")))
-    adminRoot = Path.Combine(AppContext.BaseDirectory, "AdminUI");
-if (File.Exists(Path.Combine(adminRoot, "index.html")))
-{
-    var adminFiles = new PhysicalFileProvider(adminRoot);
-    app.Lifetime.ApplicationStopped.Register(adminFiles.Dispose);
-    app.UseStaticFiles(new StaticFileOptions { RequestPath = "/admin", FileProvider = adminFiles });
-    app.MapGet("/admin", (HttpResponse response) =>
-    {
-        response.Headers.CacheControl = "no-cache";
-        return Results.File(Path.Combine(adminRoot, "index.html"), "text/html; charset=utf-8");
-    }).ExcludeFromDescription();
-}
-
+app.UseWebsite(root);
 await app.UseManagement();
 app.MapOpenApi();
-app.MapGet("/", () => new
+app.MapGet("/api", () => new
 {
     name = "Danh mục UROVO Việt Nam",
     health = "/api/health", categories = "/api/categories", products = "/api/products",
+    showcase = "/api/showcase",
     filters = "/api/filters", openApi = "/openapi/v1.json", translations = "/urovo-vi.json",
     login = "/api/admin/login", requests = "/api/requests"
 }).ExcludeFromDescription();
 
 var api = app.MapGroup("/api");
+api.MapGet("/showcase", async (Catalog db, CancellationToken ct) => new
+{
+    categories = await db.Categories(ct),
+    products = await db.Showcase(ct)
+}).WithSummary("Danh mục, thẻ thiết bị và thuộc tính dùng cho trang giới thiệu");
+
 api.MapGet("/health", async (Catalog db, CancellationToken ct) =>
 {
     var health = await db.Health(ct);

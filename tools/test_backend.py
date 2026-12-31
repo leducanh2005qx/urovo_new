@@ -17,8 +17,8 @@ class CatalogApiTest(unittest.TestCase):
         self.http = http.client.HTTPConnection("127.0.0.1", 5080, timeout=15)
         self.addCleanup(self.http.close)
 
-    def request(self, path, status=200, method="GET"):
-        self.http.request(method, path)
+    def request(self, path, status=200, method="GET", headers=None):
+        self.http.request(method, path, headers=headers or {})
         response = self.http.getresponse()
         data = response.read()
         self.assertEqual(response.status, status, (path, data[:250]))
@@ -124,9 +124,50 @@ class CatalogApiTest(unittest.TestCase):
                     page = self.get(search, category=category, spec=field["code"], value=option["value"])
                     self.assertEqual(page["total"], option["productCount"], (field["code"], option))
 
+    def test_public_pages(self):
+        # Hai ứng dụng dùng chung máy chủ nhưng có tệp vào và mã JavaScript riêng.
+        index_response, public_html = self.request("/")
+        self.assertIn("text/html", index_response.getheader("Content-Type"))
+        self.assertIn(b'lang="vi"', public_html)
+        self.assertIn(b"/assets/site-", public_html)
+        self.assertNotIn(b"/assets/admin-", public_html)
+        admin = self.request("/admin")[1]
+        self.assertIn(b"/assets/admin-", admin)
+        self.assertEqual(self.request("/admin/")[1], admin)
+        browser = {"Accept": "text/html"}
+        self.assertEqual(self.request("/duong-dan-cu", 404, headers=browser)[1], public_html)
+        for url in ("/api/khong-co", "/uploads/urovo/khong-co.png", "/assets/khong-co.js"):
+            self.assertNotEqual(self.request(url, 404, headers=browser)[1], public_html)
+        for url in ("/gioi-thieu", "/nganh-nghe/ban-le", "/danh-muc/may-tinh-di-dong",
+                    "/san-pham/dt630", "/lien-he", "/tim-kiem?q=dt630", "/bai-viet/kho-thuc-pham"):
+            self.assertEqual(self.request(url)[1], public_html, url)
+
+    def test_showcase(self):
+        showcase = self.get("/api/showcase")
+        self.assertEqual(showcase["categories"], self.get("/api/categories"))
+        counts = {category["slug"]: 0 for category in showcase["categories"]}
+        visible = set()
+        for entry in showcase["products"]:
+            card = entry["card"]
+            self.assertNotIn(card["slug"], visible)
+            visible.add(card["slug"])
+            self.assertIn(card["primaryCategory"], entry["categories"])
+            for slug in entry["categories"]:
+                counts[slug] += 1
+            if entry["menuImage"]:
+                self.assertTrue(entry["menuImage"].startswith("/uploads/urovo/"))
+                self.assertTrue((ROOT / "public" / entry["menuImage"].lstrip("/")).is_file())
+            detail = self.get("/api/products/" + card["slug"])
+            values = {s["code"]: s["value"] for s in detail["specifications"]}
+            for spec in entry["attributes"]:
+                self.assertEqual(values[spec["code"]], spec["value"])
+        self.assertEqual(len(visible), self.get("/api/health")["products"])
+        for category in showcase["categories"]:
+            self.assertEqual(counts[category["slug"]], category["productCount"])
+
     def test_contract(self):
         paths = self.get("/openapi/v1.json")["paths"]
-        for route in ("health", "products", "products/{slug}", "categories", "filters"):
+        for route in ("health", "showcase", "products", "products/{slug}", "categories", "filters"):
             self.assertIn("get", paths["/api/" + route])
         for query in ("page=0", "page=x", "pageSize=-1", "pageSize=101", "spec=os",
                       "value=Android", "q=" + ("a" * 121)):

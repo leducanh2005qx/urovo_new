@@ -16,17 +16,19 @@ def run(*args):
     subprocess.run(args, cwd=ROOT, check=True)
 
 
-def prepare_admin():
+def prepare_frontend():
     frontend = ROOT / "frontend"
     manifest = frontend / "package-lock.json"
     output = frontend / "dist" / "index.html"
     sources = [manifest, frontend / "package.json", frontend / "vite.config.ts", frontend / "tsconfig.json"]
-    sources.extend(p for folder in ("admin", "public") for p in (frontend / folder).rglob("*") if p.is_file())
-    if output.exists() and all(p.stat().st_mtime <= output.stat().st_mtime for p in sources):
+    sources.append(frontend / "index.html")
+    sources.extend(p for folder in ("site", "admin", "public") for p in (frontend / folder).rglob("*") if p.is_file())
+    admin = frontend / "dist" / "admin" / "index.html"
+    if output.exists() and admin.exists() and all(p.stat().st_mtime <= output.stat().st_mtime for p in sources):
         return
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
     if not npm:
-        raise SystemExit("Cần Node.js và npm để đóng gói giao diện quản trị.")
+        raise SystemExit("Cần Node.js và npm để đóng gói trang giới thiệu và quản trị.")
     installed = frontend / "node_modules" / ".package-lock.json"
     if not installed.exists() or installed.stat().st_mtime < manifest.stat().st_mtime:
         subprocess.run([npm, "ci", "--include=dev", "--no-audit", "--no-fund"], cwd=frontend, check=True)
@@ -47,7 +49,8 @@ def api_running():
         health = json.loads(response.read(4096))
         if response.status == 200 and isinstance(health, dict) and health.get("status") == "ok" \
                 and "productsWithSpecs" in health:
-            print(f"Trang quản trị UROVO đang chạy tại {address}/admin")
+            print(f"Trang giới thiệu UROVO đang chạy tại {address}/")
+            print(f"Trang quản trị tại {address}/admin")
             return True
     except (OSError, ValueError, http.client.HTTPException):
         pass
@@ -79,7 +82,7 @@ def main():
         run(*psql, "-f", "/catalog/api.sql", "-f", "/catalog/seed.sql", "-f", "/catalog/local_images.sql")
     run(*psql, "-f", "/catalog/check_api.sql")
     if not args.db_only:
-        prepare_admin()
+        prepare_frontend()
         if not api_running():
             run("dotnet", "run", "--project", "backend/Urovo.Api.csproj")
 

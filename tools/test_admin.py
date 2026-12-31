@@ -217,7 +217,14 @@ class AdminTest(unittest.TestCase):
         admin("PUT", route, dict(status="in_progress", staffNote="Liên hệ lại"))
         self.assertEqual(read("requests?kind=quote&status=in_progress")["total"], 1)
         self.assertEqual(read(route)["updatedBy"], "admin")
+        # Menu và bộ lọc trên trang công khai phải phản ánh ngay thao tác ẩn/khôi phục.
+        def public_slugs():
+            visible = self.call("GET", "/api/showcase")["products"]
+            return {entry["card"]["slug"] for entry in visible}
+
+        self.assertIn("test-model", public_slugs())
         admin("DELETE", base)
+        self.assertNotIn("test-model", public_slugs())
         self.call("GET", "/api/" + base, 404)
         self.call("POST", "/api/requests", 404, request)
         self.assertEqual(read(route)["productModel"], "Mẫu thử mới")
@@ -226,6 +233,7 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(self.call("GET", "/api/products?category=test-cat")["total"], 0)
         self.assertEqual(next(c for c in read("categories") if c["slug"] == "test-cat")["productCount"], 0)
         admin("POST", base + "/restore")
+        self.assertIn("test-model", public_slugs())
         self.assertEqual(self.call("GET", "/api/products?spec=test_spec&value=2.5")["total"], 1)
         admin("PUT", base, dict(body, primaryCategory="may-in", additionalCategories=[], specifications={"os": "Android"}))
         admin("DELETE", "specs/test_spec")

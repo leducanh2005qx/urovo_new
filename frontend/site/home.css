@@ -1,0 +1,650 @@
+@keyframes fade {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes enter {
+  from {
+    transform: translateY(12px);
+    opacity: 0.1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Ảnh đầu trang và nội dung nổi trên ảnh */
+.opening {
+  background: #eaf4f7;
+  display: flow-root;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: #142637;
+  color: white;
+  height: max(453px, 44.27vw);
+}
+.scene {
+  opacity: 0;
+  transition: opacity 0.8s;
+  z-index: -3;
+}
+.scene.visible {
+  opacity: 1;
+  z-index: -2;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0007 0%, #0005 72%, #0005);
+  z-index: -1;
+}
+.hero-layout {
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-copy {
+  width: 50%;
+  animation: enter 0.55s ease-out;
+}
+.hero-copy h1 {
+  max-width: 13.3em;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.hero-copy p {
+  text-wrap: pretty;
+  color: white;
+  line-height: 1.5;
+  margin: 32px 0 48px;
+  max-width: 36em;
+}
+.slide-controls {
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.slide-controls button {
+  opacity: 0.65;
+  font-weight: 600;
+  font-size: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+.slide-controls button[aria-pressed='true'],
+.slide-controls button:hover {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px white;
+  background: #3254724f;
+}
+.slide-controls .pause {
+  position: absolute;
+  top: 100%;
+  height: 33px;
+  margin-top: 8px;
+}
+.explore {
+  position: absolute;
+  bottom: clamp(65px, 6.65vw, 125px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  opacity: 0.9;
+}
+.explore span {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.explore svg:last-child {
+  display: none;
+}
+/* Thẻ số liệu chiếm nửa khoảng cao ở mỗi bên ranh giới ảnh. */
+.figures {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #fff;
+  border-radius: 9px;
+  margin-top: calc(-1 * clamp(57px, 4.69vw, 90px));
+  min-height: clamp(114px, 9.38vw, 180px);
+  padding: clamp(20px, 2vw, 38px);
+  align-items: stretch;
+}
+.figure {
+  display: flex;
+  align-items: center;
+  gap: 1.4vw;
+  padding: 0 0.5vw 0 1.75vw;
+  color: #455462;
+}
+.figure + .figure {
+  border-left: 1px solid #e5eef5;
+}
+.figure img {
+  width: clamp(40px, 3.9vw, 75px);
+  flex-shrink: 0;
+}
+.figure strong {
+  display: block;
+  font-size: clamp(22px, 1.88vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.figure p {
+  font-size: clamp(11px, 0.85vw, 16px);
+  margin-top: 7px;
+  line-height: 1.35;
+  color: #345780;
+}
+#thiet-bi {
+  scroll-margin-top: -60px;
+  margin-bottom: 48px;
+}
+.equipment,
+.sector-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.equipment {
+  min-height: clamp(380px, 29.2vw, 576px);
+}
+.equipment-info {
+  padding: clamp(46px, 4.9vw, 88px) 3vw 36px 5.7vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.equipment h3,
+.sector-card h3 {
+  font-size: 32px;
+}
+.equipment p,
+.sector-card p {
+  margin: 13px 0 34px;
+  max-width: 28em;
+}
+.equipment .more {
+  margin-top: auto;
+}
+.equipment .arrows {
+  margin-top: 52px;
+}
+.equipment-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.equipment-art > :is(img, .site-photo) {
+  position: absolute;
+  width: 66.5%;
+  height: 100%;
+  object-fit: contain;
+}
+.equipment-art > .site-photo {
+  animation: enter 0.35s;
+}
+
+/* Mỗi bước công việc tương ứng với một ảnh minh họa. */
+.workflow {
+  color: white;
+  background-color: #071126;
+  background-image:
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px),
+    radial-gradient(ellipse at 84% 5%, #174878, transparent 75%),
+    linear-gradient(150deg, #0b1c3f, #061429);
+  background-size:
+    44px 44px,
+    44px 44px,
+    auto,
+    auto;
+}
+.workflow .section-heading p {
+  color: #c3d3e4;
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2%;
+}
+.workflow-grid .site-photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.24;
+  object-fit: cover;
+  border-radius: 16px;
+  animation: fade 0.4s;
+}
+.step-list {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #ffffff33;
+}
+.step {
+  border-top: 1px solid #ffffff33;
+}
+.step.chosen {
+  flex: 1;
+  border-color: var(--blue);
+}
+.step button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 59px;
+  font-size: 19px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #b9cde2;
+}
+.step button svg {
+  width: 18px;
+}
+.step.chosen button {
+  color: #fff;
+}
+.step.chosen svg {
+  color: var(--blue);
+}
+.step p {
+  color: #dceffe;
+  margin: 10px 0 22px;
+  max-width: 95%;
+  animation: fade 0.3s;
+}
+.ecosystem {
+  margin-top: 48px;
+  padding: 42px 0 22px;
+  text-align: center;
+}
+.partner-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 32px;
+}
+.partner-strip img {
+  width: 100%;
+  height: 67px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.sector-card {
+  padding: 28px;
+  align-items: center;
+  animation: fade 0.3s;
+}
+.sector-card > div {
+  padding: 16px;
+}
+.sector-card .site-photo {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 11px;
+}
+.sector-nav {
+  text-align: right;
+  margin-top: 20px;
+}
+.stories {
+  gap: 16px;
+}
+.story {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-end;
+  padding: 8%;
+  color: white;
+  aspect-ratio: 0.87;
+  border-radius: 9px;
+  background: #0c2132;
+}
+.story .site-photo {
+  --focus-x: 90%;
+  z-index: -2;
+  transition: transform 0.45s;
+}
+.story:hover .site-photo {
+  transform: scale(1.05);
+}
+.story:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #000b);
+  z-index: -1;
+}
+.story strong {
+  font-size: 14px;
+  color: #8de9aa;
+  margin-bottom: 12px;
+}
+.story h3 {
+  min-height: 3.1em;
+}
+.story > span:not(.site-photo) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 17px;
+  border: 1px solid #fff;
+  border-radius: 99px;
+  margin-top: 12px;
+}
+
+/* Bài nổi bật và các tin còn lại */
+.news-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.featured,
+.short-news {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--gap) + 6px);
+}
+.featured .site-photo,
+.short-news .site-photo {
+  --focus-y: 20%;
+  width: 100%;
+  aspect-ratio: 1.68;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.featured > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 18px 0 8px;
+}
+.featured h3 {
+  font-size: 21px;
+  margin: 22px 0 12px;
+}
+.featured p {
+  margin-bottom: 28px;
+  font-size: 15px;
+}
+.featured .arrows {
+  margin-top: auto;
+}
+.featured strong,
+.short-news strong {
+  font-weight: 500;
+  color: var(--blue-text);
+  font-size: 14px;
+}
+.short-news {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  margin-top: 32px;
+}
+.short-news a {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.short-news h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.featured a:hover,
+.short-news a:hover {
+  color: var(--blue-text);
+}
+@media (max-width: 1279px) {
+  .hero-copy p {
+    margin: 18px 0 24px;
+  }
+  .hero-copy {
+    width: 57%;
+  }
+  .explore {
+    bottom: 68px;
+  }
+  .figure {
+    padding-left: 12px;
+    gap: 12px;
+  }
+  .step button {
+    min-height: 49px;
+  }
+}
+@media (max-width: 1023px) {
+  .hero {
+    height: 610px;
+  }
+  .hero-copy {
+    width: 85%;
+  }
+  .hero-copy p {
+    margin: 24px 0 38px;
+  }
+  .slide-controls {
+    right: 0;
+  }
+  .figures {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 25px;
+  }
+  .figure:nth-child(3) {
+    border-left: 0;
+  }
+  .figure {
+    padding: 5px 12px;
+  }
+  .figure p {
+    font-size: 13px;
+  }
+  .equipment-info {
+    padding: 36px;
+  }
+  .equipment h3,
+  .sector-card h3 {
+    font-size: 24px;
+  }
+  .workflow-grid {
+    gap: 16px;
+  }
+  .partner-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sector-card {
+    padding: 15px;
+  }
+  .sector-card .site-photo {
+    height: 100%;
+  }
+  .story h3 {
+    font-size: 20px;
+  }
+  .stories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .story {
+    min-height: 310px;
+    aspect-ratio: auto;
+  }
+  .short-news a {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Trên điện thoại, cụm chuyển ảnh nằm ngang và số liệu chia thành hai cột. */
+@media (max-width: 767px) {
+  .hero {
+    height: 600px;
+  }
+  .scene:first-child {
+    object-position: 59% center;
+  }
+  .hero:after {
+    background: linear-gradient(#0005, #0008 55%, #0004);
+  }
+  .hero-copy {
+    width: 100%;
+  }
+  .hero-copy h1 {
+    line-height: 32px;
+  }
+  .hero-copy p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 28px 0 40px;
+  }
+  .slide-controls {
+    bottom: 76px;
+    top: auto;
+    transform: none;
+    display: flex;
+    gap: 6px;
+  }
+  .slide-controls .pause {
+    position: static;
+    margin: 0;
+  }
+  .explore {
+    bottom: 137px;
+    right: 6px;
+    left: auto;
+    transform: none;
+  }
+  .explore span {
+    display: none;
+  }
+  .figures {
+    margin-top: -42px;
+    padding: 22px 8px;
+    row-gap: 0;
+    min-height: 260px;
+  }
+  .figure {
+    padding: 9px;
+    gap: 9px;
+  }
+  .figure img {
+    width: 30%;
+  }
+  .figure strong {
+    font-size: 22px;
+  }
+  .figure p {
+    font-size: 12px;
+  }
+  .equipment,
+  .sector-card,
+  .workflow-grid,
+  .featured,
+  .short-news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .equipment-info {
+    padding: 27px 24px 15px;
+  }
+  .equipment-info p {
+    font-size: 13px;
+  }
+  .equipment-info .arrows {
+    margin-top: 26px;
+  }
+  .equipment-art {
+    height: 290px;
+  }
+  .equipment-art > :is(img, .site-photo) {
+    width: 85%;
+  }
+  .workflow-grid .site-photo {
+    aspect-ratio: 1.28;
+  }
+  .step button {
+    font-size: 16px;
+    min-height: 60px;
+  }
+  .step-list {
+    min-height: 390px;
+  }
+  .partner-strip {
+    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .partner-strip img {
+    height: 47px;
+  }
+  .sector-card > div {
+    padding: 22px 8px 34px;
+  }
+  .stories {
+    grid-template-columns: 1fr;
+  }
+  .story {
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+  .news-heading .more {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .short-news a {
+    grid-template-columns: 42% 1fr;
+    gap: 14px;
+  }
+  .short-news h3 {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .short-news .site-photo {
+    height: 100%;
+  }
+}
+@media (max-width: 375px) {
+  .figure {
+    padding: 6px;
+  }
+  .figure img {
+    width: 25%;
+  }
+  .figure strong {
+    font-size: 19px;
+  }
+  .figure p {
+    font-size: 11px;
+  }
+}

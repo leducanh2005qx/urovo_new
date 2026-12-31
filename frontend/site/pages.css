@@ -1,0 +1,373 @@
+/* Hình tình huống và thiết bị đề xuất luôn thay đổi cùng lựa chọn của khách. */
+.workflow-map .choices {
+  justify-content: safe center;
+}
+.workflow-map .choices button {
+  background: var(--mist);
+  font-size: 15px;
+  padding: 13px 18px;
+}
+.workflow-map .choices button[aria-pressed='true'] {
+  background: #262b30;
+}
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  background: var(--mist);
+  border-radius: 16px;
+}
+.scene-map {
+  position: relative;
+  min-height: 370px;
+}
+.scene-map > .site-photo {
+  --focus-y: 20%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.map-marker {
+  position: absolute;
+  top: 22%;
+  left: 31%;
+  width: clamp(78px, 7.5vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 4px solid var(--blue);
+  box-shadow: 0 0 0 5px #00aeef3a;
+  transition: transform 0.2s;
+}
+.map-marker:hover {
+  transform: scale(1.08);
+}
+.map-marker .site-photo {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+.map-text {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  padding: 44px 36px;
+}
+.map-text h3 span {
+  display: block;
+  color: var(--blue-text);
+}
+.map-text .arrows {
+  align-self: end;
+}
+.map-text .circle {
+  width: 38px;
+  height: 38px;
+}
+.software-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+.software-features > a,
+.software-features > button {
+  padding: 28px;
+  text-align: left;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 20px;
+  border: 1px solid #cfdae6;
+  transition: border-color 0.2s;
+}
+.software-features > :hover {
+  border-color: var(--blue);
+}
+.software-features svg {
+  width: 62px;
+  height: 62px;
+  padding: 15px;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--blue);
+}
+.software-features h3 {
+  font-size: 20px;
+}
+.software-features p {
+  font-size: 15px;
+}
+#cac-nganh .tile > .site-photo {
+  aspect-ratio: 1.35;
+}
+#ung-dung .sector-card .site-photo {
+  object-fit: contain;
+}
+
+/* Trang giới thiệu có ảnh tràn rộng, phần mở đầu hai cột và các mốc theo năm. */
+.about-hero {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 40vw;
+  min-height: 410px;
+  isolation: isolate;
+  background: #183650;
+}
+.about-hero img {
+  z-index: -1;
+  object-position: center;
+  opacity: 0.86;
+}
+.about-hero h1 {
+  font-size: clamp(60px, 6.5vw, 124px);
+  color: #ffffffcd;
+  letter-spacing: -0.045em;
+  text-align: center;
+}
+.about-intro,
+.world,
+.history-inner {
+  display: grid;
+  grid-template-columns: 1fr 2.95fr;
+  align-items: center;
+  gap: 48px;
+}
+.about-intro p + p {
+  margin-top: 18px;
+}
+.world {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.world p {
+  margin: 22px 0;
+}
+.world img {
+  width: 100%;
+  max-height: 490px;
+  object-fit: contain;
+}
+.history {
+  background: linear-gradient(120deg, #1d4c72, #0d233e);
+  color: white;
+}
+.history-inner {
+  grid-template-columns: 2fr 3fr;
+}
+.history h2 {
+  margin-bottom: 65px;
+}
+.history strong {
+  display: block;
+  font-size: 40px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.history p {
+  margin-top: 25px;
+  color: #e3f1fe;
+  font-size: 15px;
+}
+.years {
+  max-height: 406px;
+  overflow: auto;
+  border-left: 1px solid #ffffff42;
+  scrollbar-color: #00aeef #ffffff13;
+  scrollbar-width: thin;
+}
+.years button {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  grid-template-columns: 32% 1fr;
+  text-align: left;
+  padding: 12px 32px;
+  gap: 24px;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+.years button:hover,
+.years button[aria-pressed='true'] {
+  opacity: 1;
+}
+.years button[aria-pressed='true'] {
+  box-shadow: inset 2px 0 var(--blue);
+  background: #ffffff0c;
+}
+.years button:focus-visible {
+  outline-offset: -4px;
+}
+.years .site-photo {
+  width: 100%;
+  aspect-ratio: 1.88;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.years b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.awards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.awards img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+/* Danh sách bài viết và trang đọc nội dung */
+.editorial .tile {
+  background: white;
+}
+.editorial .tile > .site-photo {
+  --focus-y: 20%;
+  aspect-ratio: 1.7;
+}
+.editorial strong {
+  display: block;
+  color: var(--blue-text);
+  font-size: 14px;
+  margin-bottom: 13px;
+  font-weight: 500;
+}
+.editorial h3 {
+  font-size: 20px;
+}
+.story-detail,
+.information {
+  max-width: 910px;
+  padding-block: 54px 96px;
+}
+.story-detail h1 {
+  text-align: center;
+}
+.story-detail > .site-photo {
+  --focus-y: 20%;
+  width: 100%;
+  border-radius: 14px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  margin: 38px 0;
+}
+.story-detail p,
+.information p {
+  line-height: 1.9;
+  color: #16293e;
+  font-size: 17px;
+  margin: 22px 0;
+}
+.information h2 {
+  font-size: 23px;
+  margin-top: 36px;
+}
+.missing-page {
+  text-align: center;
+  min-height: 60vh;
+}
+.missing-page img {
+  width: min(100%, 530px);
+  margin: 0 auto 24px;
+  max-height: 290px;
+  object-fit: contain;
+}
+.missing-page p {
+  margin: 24px auto;
+  max-width: 540px;
+}
+.missing-page .more {
+  margin: 16px;
+}
+@media (max-width: 1023px) {
+  .map-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-intro {
+    grid-template-columns: 1fr 2fr;
+  }
+  .world,
+  .history-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .years button {
+    padding: 15px;
+    font-size: 14px;
+  }
+  .awards {
+    gap: 12px;
+  }
+  .awards img {
+    height: 112px;
+  }
+}
+@media (max-width: 767px) {
+  .scene-map {
+    min-height: 0;
+    aspect-ratio: 1.5;
+  }
+  .map-layout,
+  .about-intro,
+  .world,
+  .history-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .map-text {
+    padding: 10px 24px 24px;
+  }
+  .about-hero {
+    min-height: 450px;
+  }
+  .about-hero h1 {
+    font-size: 54px;
+  }
+  .world img {
+    max-height: 320px;
+  }
+  .history h2 {
+    margin-bottom: 25px;
+  }
+  .history strong {
+    font-size: 32px;
+  }
+  .history p {
+    margin-top: 10px;
+  }
+  .years {
+    max-height: 310px;
+  }
+  .years button {
+    padding: 11px 15px;
+  }
+  .years b {
+    font-size: 18px;
+  }
+  .awards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .story-detail,
+  .information {
+    padding-block: 32px 52px;
+  }
+  .story-detail p,
+  .information p {
+    font-size: 16px;
+  }
+  .story-detail > .site-photo {
+    margin: 26px 0 12px;
+  }
+}

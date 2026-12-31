@@ -1,0 +1,113 @@
+/* Biểu mẫu dùng chung giữa trang liên hệ và hộp thoại trên trang sản phẩm. */
+.contact-page {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 7%;
+}
+.contact-page > div p {
+  margin: 22px 0;
+}
+.inquiry {
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  color: var(--ink);
+  max-width: min(680px, 95%);
+  width: 100%;
+  max-height: 92dvh;
+}
+.inquiry::backdrop {
+  background: #051731a1;
+  backdrop-filter: blur(4px);
+}
+.dialog-body {
+  padding: 36px;
+  position: relative;
+}
+.dismiss {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--mist);
+}
+.dialog-body h2 {
+  margin-bottom: 22px;
+}
+.request-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  font-size: 14px;
+}
+.request-form label {
+  font-weight: 500;
+  line-height: 1.5;
+}
+.request-form input,
+.request-form select,
+.request-form textarea {
+  font-weight: 400;
+  border: 1px solid #c6d3dd;
+  padding: 11px 13px;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 7px;
+  background: white;
+  min-height: 44px;
+}
+.request-form textarea {
+  resize: vertical;
+}
+.request-kind,
+.wide {
+  grid-column: 1/-1;
+}
+.request-kind {
+  display: flex;
+  border-radius: 36px;
+  background: var(--mist);
+  padding: 5px;
+  width: fit-content;
+}
+.request-kind button {
+  border-radius: 25px;
+  padding: 10px 22px;
+  font-weight: 600;
+}
+.request-kind button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.request-form .action {
+  justify-self: start;
+}
+.hint {
+  font-size: 13px;
+}
+.hint a,
+.submitted svg {
+  color: var(--blue-text);
+}
+.form-error {
+  color: #aa2525;
+}
+.submitted {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+@media (max-width: 767px) {
+  .dialog-body {
+    padding: 28px 20px;
+  }
+  .contact-page,
+  .request-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .request-form .action {
+    width: 100%;
+  }
+}

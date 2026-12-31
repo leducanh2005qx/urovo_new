@@ -12,5 +12,5 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "include": ["admin/src", "vite.config.ts"]
+  "include": ["admin/src", "site", "vite.config.ts"]
 }

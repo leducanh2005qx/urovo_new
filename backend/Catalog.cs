@@ -124,6 +124,61 @@ public sealed partial class Catalog(NpgsqlDataSource source)
         return new(page, size, total, (int)Math.Ceiling((double)total / size), items);
     }
 
+    public async Task<List<ShowcaseProduct>> Showcase(CancellationToken ct)
+    {
+        // Đọc các tập kết quả trong một lượt truy vấn. Giữ đủ danh mục phụ của K388 Pro
+        // mà không nhân số hàng theo tích số danh mục và số thuộc tính.
+        await using var batch = source.CreateBatch();
+        batch.BatchCommands.Add(new NpgsqlBatchCommand(CardSql + " ORDER BY p.id"));
+        batch.BatchCommands.Add(new NpgsqlBatchCommand("""
+            SELECT DISTINCT ON (p.id) p.slug, asset.storage_url
+            FROM visible_products p
+            JOIN product_assets asset ON asset.product_id = p.id
+            WHERE asset.asset_type = 'Ảnh danh mục'
+            ORDER BY p.id, asset.sort_order, asset.id
+            """));
+        batch.BatchCommands.Add(new NpgsqlBatchCommand("""
+            SELECT p.slug, c.slug
+            FROM visible_products p
+            JOIN product_categories pc ON pc.product_id = p.id
+            JOIN categories c ON pc.category_id = c.id
+            """));
+        batch.BatchCommands.Add(new NpgsqlBatchCommand("""
+            SELECT p.slug, d.code, d.display_name, d.unit, v.raw_value
+            FROM visible_products p
+            JOIN product_spec_values v ON v.product_id = p.id
+            JOIN spec_definitions d ON d.id = v.spec_id
+            WHERE d.filterable
+            ORDER BY d.sort_order, d.code
+            """));
+
+        await using var rows = await batch.ExecuteReaderAsync(ct);
+        Dictionary<string, ShowcaseProduct> products = [];
+        while (await rows.ReadAsync(ct))
+        {
+            var card = ReadCard(rows);
+            products[card.Slug] = new ShowcaseProduct(card);
+        }
+
+        await rows.NextResultAsync(ct);
+        while (await rows.ReadAsync(ct))
+            if (products.TryGetValue(rows.GetString(0), out var menuItem))
+                menuItem.MenuImage = LocalImage(rows, 1);
+
+        await rows.NextResultAsync(ct);
+        while (await rows.ReadAsync(ct))
+            if (products.TryGetValue(rows.GetString(0), out var item))
+                item.Categories.Add(rows.GetString(1));
+
+        await rows.NextResultAsync(ct);
+        while (await rows.ReadAsync(ct))
+            if (products.TryGetValue(rows.GetString(0), out var product))
+                product.Attributes.Add(new(rows.GetString(1), rows.GetString(2),
+                    Text(rows, 3), rows.GetString(4)));
+
+        return products.Values.ToList();
+    }
+
     public async Task<ProductDetails?> Details(string slug, CancellationToken ct)
     {
         // Một lượt đến PostgreSQL, mỗi tập kết quả giữ đúng thứ tự của riêng nó.

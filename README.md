@@ -1,6 +1,6 @@
 # Danh mục UROVO Việt Nam
 
-Mở [trang quản trị UROVO](http://127.0.0.1:5080/admin) để quản lý sản phẩm, ảnh tiếng Việt, tài khoản và yêu cầu của khách hàng. Giao diện dùng React và TypeScript, kết nối với ASP.NET Core 10 và PostgreSQL 17. Thư viện `anh-urovo.html` vẫn mở độc lập.
+Mở [trang chủ UROVO Việt Nam](http://127.0.0.1:5080/) để tìm thiết bị, so sánh thông số và gửi yêu cầu tư vấn hoặc báo giá. [Trang quản trị](http://127.0.0.1:5080/admin) dùng để quản lý sản phẩm, ảnh tiếng Việt, tài khoản và yêu cầu của khách hàng. Cả hai giao diện dùng React và TypeScript, kết nối với ASP.NET Core 10 và PostgreSQL 17. Thư viện `anh-urovo.html` vẫn mở độc lập.
 
 ## Chạy trên máy phát triển
 
@@ -10,7 +10,14 @@ Cần Docker Desktop đang chạy, .NET SDK 10, Python 3.10 trở lên và Node.
 python -X utf8 tools/start_backend.py
 ```
 
-Lần đầu, lệnh tạo mật khẩu ngẫu nhiên trong `.local/`, khởi động PostgreSQL, nạp dữ liệu, cài các gói npm và đóng gói trang quản trị. Các lần sau dùng lại ổ dữ liệu Docker và đóng gói lại khi mã giao diện thay đổi. PostgreSQL lắng nghe tại `127.0.0.1:55432`. API đọc danh mục qua `urovo_reader` và ghi dữ liệu qua `urovo_writer`. Đăng nhập bằng tên `admin` và mật khẩu ban đầu trong `.local/admin-password`. Giữ tệp này riêng trên máy. Chọn **Đổi mật khẩu** ở cuối thanh điều hướng sau khi đăng nhập.
+Lần đầu, lệnh tạo mật khẩu ngẫu nhiên trong `.local/`, khởi động PostgreSQL, nạp dữ liệu, cài các gói npm và đóng gói cả hai giao diện. Các lần sau dùng lại ổ dữ liệu Docker và đóng gói lại khi mã giao diện thay đổi. PostgreSQL lắng nghe tại `127.0.0.1:55432`. API đọc danh mục qua `urovo_reader` và ghi dữ liệu qua `urovo_writer`. Đăng nhập bằng tên `admin` và mật khẩu ban đầu trong `.local/admin-password` nếu chưa đổi. Giữ tệp này riêng trên máy. Chọn **Đổi mật khẩu** ở cuối thanh điều hướng sau khi đăng nhập.
+
+## Trang giới thiệu
+
+- [Sản phẩm](http://127.0.0.1:5080/san-pham) lấy danh mục, thiết bị đang hiển thị và bộ lọc từ PostgreSQL. Có thể sao chép địa chỉ sau khi lọc để gửi đúng danh sách cho khách. Mở [DT630](http://127.0.0.1:5080/san-pham/dt630) để xem ảnh, phụ kiện và so sánh với mẫu khác.
+- [Ngành nghề](http://127.0.0.1:5080/nganh-nghe) gợi ý thiết bị theo từng công việc. Khi một mẫu máy bị ẩn, trang chuyển sang gợi ý tư vấn. Chọn **Yêu cầu báo giá** từ trang sản phẩm để điền sẵn tên máy. Nhân viên nhận yêu cầu trong mục **Tư vấn & báo giá**.
+- Mã giao diện nằm ở `frontend/site/`. Tệp `main.tsx` chọn trang theo địa chỉ, `catalog.ts` đọc API và `shared.tsx` hiển thị ảnh với lớp chữ tiếng Việt. Tệp ảnh gốc lưu trong `public/uploads/urovo/`.
+- Nội dung giới thiệu công ty nằm trong `Company.tsx`, hình minh họa trong `art.ts`, nội dung ngành nghề và phần mềm trong `content.ts`, tin bài trong `articles.ts`. Sửa những tệp này rồi đóng gói lại để cập nhật nội dung. Các thay đổi sản phẩm trong quản trị có hiệu lực khi tải lại trang.
 
 ## Sử dụng trang quản trị
 
@@ -19,7 +26,9 @@ Lần đầu, lệnh tạo mật khẩu ngẫu nhiên trong `.local/`, khởi đ
 - **Thư viện ảnh** hỗ trợ tải ảnh mới, thêm vùng chữ tiếng Việt và xem trước. Khi lưu, bản dịch áp dụng cho mọi sản phẩm dùng chung tệp.
 - **Tư vấn & báo giá** dành cho nhân viên kinh doanh và quản trị viên. **Tài khoản** chỉ hiện cho quản trị viên. Xem [quyền và API quản trị](backend/ADMIN.md).
 
-Khi phát triển, chạy `npm.cmd --prefix frontend run dev` cùng backend và truy cập `http://127.0.0.1:5173/admin/`. Vite chuyển tiếp API, ảnh và dữ liệu tiếng Việt sang cổng 5080. Để kiểm tra kiểu và đóng gói thủ công, dùng `npm.cmd --prefix frontend run build`.
+## Phát triển và kiểm thử
+
+Khi phát triển, chạy `npm.cmd --prefix frontend run dev` cùng backend và truy cập `http://127.0.0.1:5173/` hoặc `http://127.0.0.1:5173/admin/`. Vite chuyển tiếp API, ảnh và dữ liệu tiếng Việt sang cổng 5080. Để kiểm tra kiểu và đóng gói cả hai giao diện, dùng `npm.cmd --prefix frontend run build`.
 
 Mở [trạng thái](http://127.0.0.1:5080/api/health), [danh sách sản phẩm](http://127.0.0.1:5080/api/products), [chi tiết DT630](http://127.0.0.1:5080/api/products/dt630) hoặc [tài liệu OpenAPI](http://127.0.0.1:5080/openapi/v1.json). Khi API đã chạy ở cổng 5080, dùng trực tiếp các địa chỉ trên. Chạy kiểm thử trong cửa sổ khác.
 
@@ -42,6 +51,7 @@ python -X utf8 tools/test_admin.py
 | --- | --- |
 | `/api/health` | Số sản phẩm, danh mục, mẫu có thông số và ảnh đại diện. HTTP 503 khi thiếu dữ liệu bắt buộc hoặc không truy vấn được DB. |
 | `/api/categories` | Tên, mã đường dẫn và số sản phẩm. K388 Pro thuộc cả nhóm RFID và máy in. |
+| `/api/showcase` | Danh mục, thẻ sản phẩm công khai, ảnh dùng trong trình đơn và thuộc tính dùng để lọc trên trang giới thiệu. |
 | `/api/products?q=may%20tinh&category=may-tinh-di-dong&page=1&pageSize=12` | Tìm theo tên máy, mã, mô tả, kiểu máy hoặc danh mục. Hỗ trợ tiếng Việt không dấu. Mỗi trang mặc định 12 sản phẩm, tối đa 100. |
 | `/api/filters?category=may-in` | Thông số được phép lọc và số sản phẩm ứng với từng giá trị. Có thể bỏ tham số danh mục. |
 | `/api/products?spec=wifi&value=Wi-Fi%207` | Lọc theo một cặp mã và giá trị chính xác lấy từ `/api/filters`. Có thể kết hợp từ khóa và danh mục. |
