@@ -3,6 +3,7 @@ import { Check, X, ZoomIn } from 'lucide-react'
 import {
   type Details,
   type Entry,
+  detailUrl,
   formatSpec,
   categoryPath,
   useResource,
@@ -90,9 +91,7 @@ function SpecificationTable({
 function Comparison({ product, options }: { product: Details; options: Entry[] }) {
   const [slug, setSlug] = useState(options[0].card.slug)
   const [differences, setDifferences] = useState(false)
-  const { data, error } = useResource<Details>(
-    '/api/products/' + encodeURIComponent(slug),
-  )
+  const { data, error } = useResource<Details>(detailUrl(slug))
   return (
     <section id="so-sanh" className="section wrap tech">
       <div className="compare-heading">
@@ -338,8 +337,6 @@ function DeviceContent({ product }: { product: Details }) {
 }
 
 export function DevicePage({ slug }: { slug: string }) {
-  const { data, error } = useResource<Details>(
-    '/api/products/' + encodeURIComponent(slug),
-  )
+  const { data, error } = useResource<Details>(detailUrl(slug))
   return data ? <DeviceContent product={data} /> : <Notice error={error} />
 }

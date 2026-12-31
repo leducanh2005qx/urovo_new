@@ -1,6 +1,14 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { groups } from './content'
 
+// Bản xem thử chỉ đọc các tệp đã xuất, không cần kết nối đến máy chủ nội bộ.
+export const isDemo = import.meta.env.MODE === 'demo'
+export const showcaseUrl = isDemo ? '/du-lieu/danh-muc.json' : '/api/showcase'
+export function detailUrl(slug: string) {
+  const key = encodeURIComponent(slug)
+  return isDemo ? '/du-lieu/may/' + key + '.json' : '/api/products/' + key
+}
+
 export type Category = { slug: string; name: string; productCount: number }
 type Photo = { type: string; url: string; title: string }
 export type Attribute = { code: string; name: string; value: string; unit: string | null }

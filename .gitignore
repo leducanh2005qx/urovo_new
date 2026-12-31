@@ -10,5 +10,6 @@ __pycache__/
 node_modules/
 frontend/dist/
 output/playwright/
+/output/demo/
 .playwright-cli/
 

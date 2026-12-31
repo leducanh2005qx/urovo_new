@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { art } from './art'
-import { categoryPath, productPath, useSite } from './catalog'
+import { categoryPath, isDemo, productPath, useSite } from './catalog'
 import { industries, software } from './content'
 import { Action, Photo } from './shared'
 
@@ -385,7 +385,10 @@ export function Footer() {
           ))}
         </div>
         <div className="footer-legal">
-          <span>© {new Date().getFullYear()} UROVO Việt Nam</span>
+          <span>
+            {isDemo ? 'Bản xem thử sản phẩm' : '© ' + new Date().getFullYear()} · UROVO
+            Việt Nam
+          </span>
           <a href="/chinh-sach">Quyền riêng tư</a>
           <a href="/dieu-khoan">Điều khoản sử dụng</a>
         </div>

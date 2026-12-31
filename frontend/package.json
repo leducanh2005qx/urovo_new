@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "demo": "npm run check && node demo.mjs",
     "build": "tsc --noEmit && vite build",
     "check": "tsc --noEmit"
   },

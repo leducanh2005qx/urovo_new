@@ -7,6 +7,7 @@ import '@fontsource/be-vietnam-pro/700.css'
 
 import {
   SiteContext,
+  showcaseUrl,
   sortCategories,
   useResource,
   type Inquiry,
@@ -70,7 +71,7 @@ function CurrentPage() {
 
 function App() {
   const [inquiry, setInquiry] = useState<Inquiry | null>(null)
-  const { data, error, loading } = useResource<Showcase>('/api/showcase')
+  const { data, error, loading } = useResource<Showcase>(showcaseUrl)
 
   // Khi mở liên kết trực tiếp, tìm điểm đến sau khi React đã dựng trang.
   useEffect(() => {

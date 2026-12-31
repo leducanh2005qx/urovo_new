@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { CheckCircle2, X } from 'lucide-react'
-import { useSite, type Inquiry } from './catalog'
+import { isDemo, useSite, type Inquiry } from './catalog'
+import { DemoContact } from './DemoContact'
 import { art } from './art'
 import { Action, PageHero } from './shared'
 
@@ -11,8 +12,10 @@ const messages: Record<string, string> = {
   email: 'Vui lòng kiểm tra lại địa chỉ thư điện tử.',
 }
 
-// Trang liên hệ và hộp thoại báo giá dùng chung cách kiểm tra và gửi yêu cầu.
-function ContactForm({ initial, close }: { initial: Inquiry; close?: () => void }) {
+// Khi đóng gói bản xem thử, Vite loại bỏ biểu mẫu gửi dữ liệu thật.
+const ContactForm = isDemo ? DemoContact : LiveContact
+
+function LiveContact({ initial, close }: { initial: Inquiry; close?: () => void }) {
   const { products } = useSite()
   const [kind, setKind] = useState(initial.kind ?? 'consultation')
   const [busy, setBusy] = useState(false)

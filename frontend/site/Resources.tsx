@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Headphones, ScanLine } from 'lucide-react'
 import { articles, articlePath, stories } from './articles'
 import { industries } from './content'
 import { art } from './art'
-import { useSite } from './catalog'
+import { isDemo, useSite } from './catalog'
 import { Action, Breadcrumbs, Callout, Choices, More, PageHero, Photo } from './shared'
 
 export function ResourceCenter() {
@@ -142,7 +142,20 @@ export function Information({ privacy }: { privacy: boolean }) {
   return (
     <section className="wrap information">
       <h1>{title}</h1>
-      {privacy ? (
+      {isDemo ? (
+        <>
+          <h2>Bản xem thử sản phẩm</h2>
+          <p>
+            Bạn có thể tra cứu và so sánh thiết bị mà không cần đăng nhập. Thông tin cấu
+            hình và phụ kiện có thể thay đổi theo phiên bản.
+          </p>
+          <p>
+            Yêu cầu tư vấn và báo giá được soạn trên thiết bị của bạn. Trang này không gửi
+            yêu cầu tới bộ phận tư vấn. Bạn có thể sao chép nội dung và gửi cho người đã
+            chia sẻ đường dẫn.
+          </p>
+        </>
+      ) : privacy ? (
         <>
           <h2>Thông tin bạn gửi</h2>
           <p>
